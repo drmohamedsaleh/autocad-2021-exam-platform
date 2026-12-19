@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>منصة اختبارات أوتوكاد 2021</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f7; --bg2:#e2ebf2; --card:#ffffff; --card2:#f4f8fb;
+  --ink:#0a1c2f; --muted:#4d6478; --line:#c9d8e4;
+  --navy:#0a1c2f; --teal:#00857e; --teal-bright:#00b2a9; --orange:#e56f0e; --orange-bright:#ff8a2a;
+  --good:#137a4a; --good-bg:#e2f4e9; --bad:#c23325; --bad-bg:#fbe7e3; --part:#9a6206; --part-bg:#fdf0d3;
+  --cad:#0d2740; --cad-line:#3f6d96; --cad-ink:#dceefb;
+  --shadow:0 10px 30px rgba(10,28,47,.10);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#071626; --bg2:#0a1f36; --card:#0e2742; --card2:#123050;
+    --ink:#eaf4fc; --muted:#a7c0d4; --line:#274a6b;
+    --teal:#2fd4c8; --orange:#ffa04d;
+    --good:#4ade80; --good-bg:#0e3524; --bad:#ff8a7a; --bad-bg:#3d1a14; --part:#fbbf24; --part-bg:#3a2c08;
+    --cad:#081c31; --cad-line:#35648f; --cad-ink:#dceefb;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"IBM Plex Sans Arabic",system-ui,sans-serif; color:var(--ink);
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(160deg, var(--bg), var(--bg2));
+  background-size:44px 44px,44px 44px,100% 100%;
+  background-blend-mode:soft-light,soft-light,normal;
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button{font-family:inherit; cursor:pointer; min-height:2.25rem}
+input{font-family:inherit; min-height:2.75rem}
+:focus-visible{outline:3px solid var(--orange-bright); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:20px 16px 48px}
+.cmd{font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:embed; font-weight:700; letter-spacing:.02em}
+.hidden{display:none !important}
+
+/* ---------- start screen ---------- */
+.hero{display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:stretch; margin-top:8px}
+@media(max-width:840px){.hero{grid-template-columns:1fr}}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:26px}
+.kicker{display:inline-flex; align-items:center; gap:8px; background:var(--card2); border:1px solid var(--line);
+  color:var(--teal); font-weight:700; font-size:.85rem; padding:5px 12px; border-radius:999px}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem); line-height:1.25; margin:14px 0 8px}
+h1 .hl{color:var(--orange)}
+.lead{color:var(--muted); font-size:1.05rem; line-height:1.8; margin:0 0 18px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
+.chip{background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:.9rem; font-weight:600}
+.chip b{color:var(--teal)}
+label.fld{display:block; font-weight:700; margin:0 0 7px}
+input[type=text]{width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:12px;
+  background:var(--card2); color:var(--ink); font-size:1rem}
+input[type=text]:focus{border-color:var(--teal-bright); outline:none; box-shadow:0 0 0 3px rgba(0,178,169,.25)}
+.fld-row{display:grid; grid-template-columns:1fr 1fr; gap:14px 12px}
+@media(max-width:520px){.fld-row{grid-template-columns:1fr}}
+.levels{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px 0 20px}
+@media(max-width:520px){.levels{grid-template-columns:1fr}}
+.level{border:2px solid var(--line); background:var(--card2); border-radius:14px; padding:14px 12px; text-align:right; color:var(--ink); transition:border-color .15s, background .15s}
+.level:hover{border-color:var(--teal-bright)}
+.level[aria-pressed=true]{border-color:var(--teal); background:var(--good-bg)}
+.level .lv-name{font-size:1.15rem; font-weight:700; display:flex; justify-content:space-between; align-items:center}
+.level .lv-desc{display:block;color:var(--muted); font-size:.86rem; line-height:1.6; margin-top:5px}
+.level .lv-meta{display:block;font-size:.82rem; font-weight:700; color:var(--teal); margin-top:8px}
+.bars{display:inline-flex; gap:3px; align-items:flex-end}
+.bars i{width:5px; border-radius:2px; background:var(--line); display:block}
+.bars i:nth-child(1){height:7px}.bars i:nth-child(2){height:12px}.bars i:nth-child(3){height:17px}
+.bars i.on{background:var(--orange-bright)}
+.btn{border:none; border-radius:13px; padding:13px 26px; font-size:1.05rem; font-weight:700; min-height:3.1rem;
+  display:inline-flex; align-items:center; justify-content:center; gap:9px; transition:transform .12s, filter .12s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--orange-bright),var(--orange)); color:#fff; width:100%}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-teal{background:var(--teal); color:#fff}
+.btn-ghost{background:var(--card2); color:var(--ink); border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--teal-bright)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.start-note{color:var(--muted); font-size:.88rem; text-align:center; margin:12px 0 0; line-height:1.7}
+
+/* CAD preview drawing */
+.cad-frame{background:var(--cad); border-radius:20px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; border:1px solid var(--cad-line)}
+.cad-ribbon{display:flex; gap:6px; padding:10px 12px; background:rgba(255,255,255,.05); border-bottom:1px solid var(--cad-line); flex-wrap:wrap}
+.cad-ribbon .tool{width:40px;height:40px;border:1px solid var(--cad-line);border-radius:9px;display:grid;place-items:center;color:var(--cad-ink);background:rgba(255,255,255,.04)}
+.cad-ribbon .tool.hot{border-color:var(--orange-bright); color:var(--orange-bright)}
+.cad-ribbon svg{width:22px;height:22px}
+.cad-stage{flex:1; position:relative; min-height:300px; background:linear-gradient(#1d4568 1px,transparent 1px),linear-gradient(90deg,#1d4568 1px,transparent 1px),var(--cad); background-size:32px 32px}
+.cad-stage svg.plan{position:absolute; inset:0; width:100%; height:100%}
+.cad-cmd{font-family:"JetBrains Mono",monospace; direction:ltr; text-align:left; color:var(--cad-ink);
+  background:rgba(0,0,0,.35); padding:10px 14px; font-size:.86rem; border-top:1px solid var(--cad-line)}
+.cad-cmd .prompt{color:var(--teal-bright)}
+.cad-cmd .caret{display:inline-block; width:8px; height:15px; background:var(--orange-bright); vertical-align:-2px; animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.types-strip{margin-top:22px}
+.types-strip h2{font-size:1.15rem; margin:0 0 12px}
+.types-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+@media(max-width:840px){.types-grid{grid-template-columns:repeat(2,1fr)}}
+.type-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:var(--shadow)}
+.type-card .t-ico{font-size:1.3rem; margin-bottom:6px}
+.type-card b{display:block; margin-bottom:3px}
+.type-card span{color:var(--muted); font-size:.86rem; line-height:1.6}
+
+/* ---------- quiz screen ---------- */
+.quiz-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.quiz-top .who{font-weight:700}
+.quiz-top .who small{display:block; color:var(--muted); font-weight:500}
+.timer{margin-inline-start:auto; font-family:"JetBrains Mono",monospace; direction:ltr; font-weight:700; font-size:1.15rem;
+  background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:8px 16px; display:flex; gap:8px; align-items:center}
+.timer.low{color:var(--bad); border-color:var(--bad); animation:pulse 1s infinite}
+@keyframes pulse{50%{background:var(--bad-bg)}}
+.progress{height:10px; background:var(--card2); border:1px solid var(--line); border-radius:99px; overflow:hidden; margin-bottom:16px}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal-bright),var(--orange-bright)); transition:width .35s}
+.quiz-grid{display:grid; grid-template-columns:1fr 210px; gap:16px; align-items:start}
+@media(max-width:840px){.quiz-grid{grid-template-columns:1fr}}
+.qcard{background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:24px}
+@media(max-width:520px){.qcard{padding:18px 14px}}
+.qmeta{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px}
+.badge{font-size:.8rem; font-weight:700; padding:4px 11px; border-radius:999px; background:var(--card2); border:1px solid var(--line)}
+.badge.type{background:var(--navy); color:#fff; border-color:var(--navy)}
+@media (prefers-color-scheme: dark){.badge.type{background:var(--teal); border-color:var(--teal); color:#04231f}}
+.badge.skill{color:var(--teal)}
+.qtext{font-size:1.22rem; font-weight:700; line-height:1.75; margin:0 0 6px}
+.qhint{color:var(--muted); font-size:.92rem; line-height:1.7; margin:0 0 16px}
+.options{display:grid; gap:10px; margin-top:14px}
+.opt{display:flex; align-items:center; gap:12px; text-align:right; width:100%; padding:14px 16px; min-height:3.4rem;
+  background:var(--card2); border:2px solid var(--line); border-radius:14px; color:var(--ink); font-size:1.02rem; line-height:1.6; transition:border-color .13s, background .13s}
+.opt:hover{border-color:var(--teal-bright)}
+.opt .letter{flex:none; width:32px; height:32px; border-radius:50%; border:2px solid var(--line); display:grid; place-items:center; font-weight:700; font-size:.9rem; background:var(--card)}
+.opt[aria-pressed=true]{border-color:var(--teal); background:var(--good-bg)}
+.opt[aria-pressed=true] .letter{background:var(--teal); color:#fff; border-color:var(--teal)}
+.tf-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+.tf{padding:20px; font-size:1.3rem; font-weight:700; border-radius:16px; border:2px solid var(--line); background:var(--card2); color:var(--ink)}
+.tf small{display:block; font-size:.85rem; color:var(--muted); font-weight:500; margin-top:4px}
+.tf[aria-pressed=true]{border-color:var(--teal); background:var(--good-bg)}
+.shortcut-box{direction:ltr; text-align:center; font-family:"JetBrains Mono",monospace; font-size:1.5rem; font-weight:700;
+  background:var(--cad); color:var(--cad-ink); border-radius:14px; padding:18px; margin-top:14px}
+.shortcut-box .blank{color:var(--orange-bright); border-bottom:3px dashed var(--orange-bright); padding:0 14px}
+
+/* palette */
+.palette{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:16px}
+.palette h3{margin:0 0 4px; font-size:.98rem}
+.palette p{margin:0 0 12px; color:var(--muted); font-size:.83rem}
+.palette-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:7px}
+@media(max-width:840px){.palette-grid{grid-template-columns:repeat(6,1fr)}}
+.pal-btn{height:40px; border-radius:10px; border:1.5px solid var(--line); background:var(--card2); color:var(--ink); font-weight:700}
+.pal-btn.done{background:var(--teal); border-color:var(--teal); color:#fff}
+.pal-btn.current{outline:3px solid var(--orange-bright); outline-offset:1px}
+.palette .submit-btn{width:100%; margin-top:14px}
+
+/* drag & drop shared */
+.pool{display:flex; flex-wrap:wrap; gap:9px; padding:14px; border:1.5px dashed var(--line); border-radius:14px; background:var(--card2); margin-bottom:14px; min-height:64px; align-items:center}
+.pool .pool-label{width:100%; font-size:.85rem; font-weight:700; color:var(--muted)}
+.chip-drag{touch-action:none; user-select:none; -webkit-user-select:none; border:2px solid var(--teal); background:var(--card); color:var(--ink);
+  border-radius:999px; padding:9px 17px; font-weight:700; font-size:.98rem; min-height:44px; display:inline-flex; align-items:center; gap:7px; cursor:grab}
+.chip-drag::before{content:"⠿"; color:var(--muted); font-size:.85rem}
+.chip-drag.selected{background:var(--teal); color:#fff}
+.chip-drag.selected::before{color:#fff}
+.drag-ghost{position:fixed; z-index:99; pointer-events:none; transform:translate(-50%,-50%) rotate(-2deg); box-shadow:0 14px 30px rgba(0,0,0,.3); opacity:.95}
+.drop-hover{outline:3px solid var(--orange-bright) !important; outline-offset:2px}
+.bins{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media(max-width:520px){.bins{grid-template-columns:1fr}}
+.bin{border:2px solid var(--line); border-radius:16px; padding:14px; min-height:130px; background:var(--card2)}
+.bin h4{margin:0 0 10px; font-size:1rem; display:flex; align-items:center; gap:8px}
+.bin .bin-items{display:flex; flex-wrap:wrap; gap:8px}
+.bin .empty-note{color:var(--muted); font-size:.86rem}
+
+/* image label / hotspot scenes */
+.scene{position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--cad-line); background:var(--cad); aspect-ratio:16/10.5}
+@media(max-width:560px){.scene{aspect-ratio:16/12.5} .slot{min-width:62px;font-size:.76rem;padding:5px 4px}}
+.scene svg.bg{position:absolute; inset:0; width:100%; height:100%}
+.slot{position:absolute; transform:translate(-50%,-50%); min-width:76px; max-width:30%; min-height:44px; padding:6px 8px;
+  border:2px dashed var(--orange-bright); border-radius:11px; background:rgba(8,28,49,.78); color:#ffd9ae;
+  font-weight:700; font-size:.86rem; display:grid; place-items:center; text-align:center; line-height:1.35}
+.slot.filled{border-style:solid; border-color:var(--teal-bright); background:var(--teal); color:#fff; cursor:pointer}
+.slot .slot-num{position:absolute; top:-11px; inset-inline-start:-8px; background:var(--orange-bright); color:#fff; width:21px; height:21px;
+  border-radius:50%; font-size:.75rem; display:grid; place-items:center}
+.zone{position:absolute; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:14px; border:2px solid var(--cad-line);
+  background:rgba(255,255,255,.06); color:var(--cad-ink); display:grid; place-items:center; padding:0}
+@media(max-width:560px){.zone{width:54px;height:54px}}
+.zone svg{width:32px;height:32px}
+.zone:hover{border-color:var(--teal-bright)}
+.zone[aria-pressed=true]{border-color:var(--orange-bright); background:rgba(255,138,42,.22); color:var(--orange-bright);
+  box-shadow:0 0 0 4px rgba(255,138,42,.25)}
+
+/* ordering */
+.order-list{display:grid; gap:9px; margin-top:6px}
+.order-row{display:flex; align-items:center; gap:11px; background:var(--card2); border:2px solid var(--line); border-radius:14px; padding:11px 13px; min-height:56px}
+.order-row .num{flex:none; width:31px;height:31px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+@media (prefers-color-scheme: dark){.order-row .num{background:var(--teal); color:#04231f}}
+.order-row .step-text{flex:1; line-height:1.6; font-weight:600}
+.order-row .handle{touch-action:none; cursor:grab; color:var(--muted); font-size:1.15rem; padding:8px 4px; user-select:none}
+.order-row.dragging{border-color:var(--orange-bright); box-shadow:var(--shadow); opacity:.92}
+.move-btns{display:flex; flex-direction:column; gap:3px}
+.move-btns button{width:38px; height:26px; min-height:26px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; font-size:.8rem; line-height:1}
+
+/* matching */
+.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px 26px; margin-top:6px}
+.match-col h4{margin:0 0 9px; color:var(--muted); font-size:.9rem}
+.match-col{display:flex; flex-direction:column}
+.match-item{width:100%; text-align:right; padding:12px 14px; margin-bottom:9px; min-height:52px; border:2px solid var(--line);
+  background:var(--card2); color:var(--ink); border-radius:13px; font-weight:600; line-height:1.55; display:flex; align-items:center; gap:9px}
+.match-item .pair-badge{flex:none; width:25px;height:25px;border-radius:50%;color:#fff;display:none;place-items:center;font-size:.8rem;font-weight:700}
+.match-item.paired .pair-badge{display:grid}
+.match-item.selected{border-color:var(--orange-bright); background:var(--part-bg)}
+
+/* nav */
+.quiz-nav{display:flex; gap:10px; margin-top:16px; position:sticky; bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:10px; box-shadow:var(--shadow); z-index:5}
+.quiz-nav .btn{flex:1}
+.quiz-nav .btn-primary{width:auto}
+
+/* modal */
+.modal-back{position:fixed; inset:0; background:rgba(4,17,30,.62); display:grid; place-items:center; z-index:60; padding:18px}
+.modal{background:var(--card); border-radius:20px; padding:26px; max-width:440px; width:100%; box-shadow:var(--shadow)}
+.modal h3{margin:0 0 8px; font-size:1.25rem}
+.modal p{color:var(--muted); line-height:1.8; margin:0 0 18px}
+.modal .row{display:flex; gap:10px; flex-wrap:wrap}
+.modal .row .btn{flex:1}
+
+/* ---------- result ---------- */
+.result-hero{display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center}
+@media(max-width:620px){.result-hero{grid-template-columns:1fr; text-align:center; justify-items:center}}
+.score-ring{position:relative; width:168px; height:168px}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .val{position:absolute; inset:0; display:grid; place-content:center; text-align:center}
+.score-ring .val b{font-size:2.3rem; line-height:1}
+.score-ring .val span{color:var(--muted); font-size:.85rem; font-weight:600}
+.grade{font-size:1.7rem; font-weight:700; margin:0 0 4px}
+.result-meta{color:var(--muted); line-height:1.9; margin:0}
+.result-meta b{color:var(--ink)}
+.advice{background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px 17px; line-height:1.85; margin-top:16px}
+.stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0}
+@media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:15px; text-align:center; box-shadow:var(--shadow)}
+.stat b{font-size:1.45rem; display:block}
+.stat span{color:var(--muted); font-size:.86rem; font-weight:600}
+.skill-bars{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:20px; margin-bottom:20px}
+.skill-bars h3{margin:0 0 14px}
+.skill-row{display:grid; grid-template-columns:150px 1fr 52px; gap:12px; align-items:center; margin-bottom:11px}
+@media(max-width:520px){.skill-row{grid-template-columns:104px 1fr 46px}}
+.skill-row .s-name{font-weight:600; font-size:.93rem}
+.skill-row .s-track{height:11px; background:var(--card2); border:1px solid var(--line); border-radius:99px; overflow:hidden}
+.skill-row .s-track i{display:block; height:100%; background:var(--teal-bright); border-radius:99px}
+.skill-row .s-pct{font-weight:700; text-align:left; direction:ltr}
+.review-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:24px 0 13px}
+.review-head h2{margin:0; font-size:1.35rem}
+.filter-btns{display:flex; gap:7px; margin-inline-start:auto; flex-wrap:wrap}
+.filter-btns button{border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:7px 16px; font-weight:700; min-height:38px}
+.filter-btns button[aria-pressed=true]{background:var(--navy); color:#fff; border-color:var(--navy)}
+@media (prefers-color-scheme: dark){.filter-btns button[aria-pressed=true]{background:var(--teal); color:#04231f; border-color:var(--teal)}}
+.rev-card{background:var(--card); border:1px solid var(--line); border-radius:17px; box-shadow:var(--shadow); padding:19px; margin-bottom:12px}
+.rev-top{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+.status{font-weight:700; font-size:.84rem; padding:4px 12px; border-radius:999px}
+.status.ok{background:var(--good-bg); color:var(--good)}
+.status.no{background:var(--bad-bg); color:var(--bad)}
+.status.part{background:var(--part-bg); color:var(--part)}
+.rev-q{font-weight:700; font-size:1.06rem; line-height:1.75; margin:0 0 11px}
+.rev-lines{display:grid; gap:7px; line-height:1.8; font-size:.97rem}
+.rev-lines .lbl{font-weight:700; color:var(--muted)}
+.rev-lines .mine{color:var(--bad); font-weight:600}
+.rev-lines .mine.ok{color:var(--good)}
+.rev-lines .right{color:var(--good); font-weight:600}
+.explain{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:11px 15px; margin-top:12px; line-height:1.85; font-size:.95rem}
+.explain b{color:var(--teal)}
+.result-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
+.result-actions .btn{flex:1; min-width:150px}
+.toast{position:fixed; bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); inset-inline:0; margin:auto; width:fit-content; max-width:90vw;
+  background:var(--navy); color:#fff; padding:12px 22px; border-radius:13px; font-weight:700; z-index:80; box-shadow:var(--shadow)}
+@media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important} html{scroll-behavior:auto}}
+@media print{
+  body{background:#fff} .result-actions,.filter-btns,.quiz-nav{display:none !important}
+  .rev-card,.panel,.stat,.skill-bars{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ======= START ======= -->
+  <section id="screen-start">
+    <div class="hero">
+      <div class="panel">
+        <span class="kicker">✏️ اختبار تقييم مستوى — AutoCAD 2021</span>
+        <h1>جاهز تختبر مستواك في <span class="hl">أوتوكاد 2021</span>؟</h1>
+        <p class="lead">اختبار تفاعلي قصير يقيس فهمك للأوامر والاختصارات وأدوات الرسم والتعديل، مع تصحيح فوري ومراجعة كاملة لإجاباتك بعد التسليم.</p>
+        <div class="chips">
+          <span class="chip"><b>24</b> سؤالًا</span>
+          <span class="chip"><b>8</b> أنماط أسئلة</span>
+          <span class="chip">تصحيح <b>فوري</b></span>
+          <span class="chip">مراجعة <b>بالشرح</b></span>
+        </div>
+
+        <div class="advice" style="margin:0 0 20px"><b>مرجع الدورة:</b> الأسئلة مستندة إلى محاور مرجع الدورة المرفق (أساسيات AutoCAD 2020 القابلة للتطبيق على دورة 2021): واجهة البرنامج وشريط Ribbon، إنشاء الملفات وحفظها، أدوات الرسم والتعديل، الالتقاط Snap وObject Snap، الطبقات، النصوص، الأبعاد، البلوكات، الجداول، والطباعة وتصدير PDF — بصياغة تدريبية خاصة بالمنصة.</div>
+        <label class="fld" for="student-name">اسم الطالب</label>
+        <input type="text" id="student-name" placeholder="اكتب اسمك هنا…" autocomplete="name" maxlength="60">
+        <div style="height:16px"></div>
+        <div class="fld-row">
+          <div>
+            <label class="fld" for="student-seat">رقم جلوس الطالب</label>
+            <input type="text" id="student-seat" placeholder="مثال: 12345" inputmode="numeric" autocomplete="off" maxlength="20">
+          </div>
+          <div>
+            <label class="fld" for="student-year">الفرقة</label>
+            <input type="text" id="student-year" placeholder="مثال: الفرقة الثانية" autocomplete="off" maxlength="40">
+          </div>
+          <div>
+            <label class="fld" for="student-department">القسم</label>
+            <input type="text" id="student-department" placeholder="مثال: قسم العمارة" autocomplete="off" maxlength="60">
+          </div>
+          <div>
+            <label class="fld" for="student-group">المجموعة / الفصل <span style="color:var(--muted);font-weight:500">(اختياري)</span></label>
+            <input type="text" id="student-group" placeholder="مثال: مجموعة السبت" maxlength="60">
+          </div>
+        </div>
+        <div style="height:20px"></div>
+
+        <span class="fld" id="level-label">اختر مستوى الأسئلة</span>
+        <div class="levels" role="group" aria-labelledby="level-label" id="levels"></div>
+
+        <button class="btn btn-primary" id="btn-start">▶ ابدأ الاختبار</button>
+        <p class="start-note">يبدأ المؤقّت فور الضغط على «ابدأ»، وترتيب الأسئلة عشوائي ويختلف من محاولة لأخرى. تقدر تتنقّل بين الأسئلة وترجع تعدّل إجاباتك قبل التسليم.</p>
+      </div>
+
+      <div class="cad-frame" aria-hidden="true">
+        <div class="cad-ribbon" id="hero-ribbon"></div>
+        <div class="cad-stage" id="hero-stage"></div>
+        <div class="cad-cmd"><span class="prompt">Command:</span> <span id="hero-cmd">LINE</span> <span class="caret"></span></div>
+      </div>
+    </div>
+
+    <div class="types-strip">
+      <h2>أنواع الأسئلة في الاختبار</h2>
+      <div class="types-grid" id="types-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======= QUIZ ======= -->
+  <section id="screen-quiz" class="hidden">
+    <div class="quiz-top">
+      <div class="who"><span id="quiz-name"></span><small id="quiz-level"></small></div>
+      <div class="timer" id="timer" aria-label="الوقت المتبقي">⏱ <span id="timer-val">--:--</span></div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="تقدّم الإجابة" id="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress-fill"></i></div>
+    <div class="quiz-grid">
+      <div>
+        <article class="qcard" id="qcard"></article>
+        <nav class="quiz-nav">
+          <button class="btn btn-ghost" id="btn-prev">→ السابق</button>
+          <button class="btn btn-teal" id="btn-next">التالي ←</button>
+        </nav>
+      </div>
+      <aside class="palette">
+        <h3>خريطة الأسئلة</h3>
+        <p id="palette-note"></p>
+        <div class="palette-grid" id="palette-grid"></div>
+        <button class="btn btn-primary submit-btn" id="btn-submit">✔ تسليم الاختبار</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======= RESULT ======= -->
+  <section id="screen-result" class="hidden">
+    <div class="panel">
+      <div class="result-hero">
+        <div class="score-ring">
+          <svg width="168" height="168" viewBox="0 0 168 168">
+            <circle cx="84" cy="84" r="72" fill="none" stroke="var(--line)" stroke-width="15"/>
+            <circle id="ring-fg" cx="84" cy="84" r="72" fill="none" stroke="var(--teal-bright)" stroke-width="15"
+              stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/>
+          </svg>
+          <div class="val"><b id="score-pct">0%</b><span id="score-points"></span></div>
+        </div>
+        <div>
+          <p class="grade" id="grade-text"></p>
+          <p class="result-meta" id="result-meta"></p>
+          <div class="advice" id="advice"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <div class="skill-bars">
+      <h3>أداؤك حسب المهارة</h3>
+      <div id="skill-rows"></div>
+    </div>
+
+    <div class="review-head">
+      <h2>مراجعة الإجابات</h2>
+      <div class="filter-btns" role="group" aria-label="تصفية المراجعة">
+        <button data-filter="all" aria-pressed="true">الكل</button>
+        <button data-filter="wrong" aria-pressed="false">الخطأ فقط</button>
+        <button data-filter="right" aria-pressed="false">الصح فقط</button>
+      </div>
+    </div>
+    <div id="review-list"></div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-retry" style="width:auto">↻ إعادة نفس المستوى</button>
+      <button class="btn btn-ghost" id="btn-change-level">تغيير المستوى</button>
+      <button class="btn btn-ghost" id="btn-download">⬇ تحميل النتيجة</button>
+      <button class="btn btn-ghost" id="btn-copy">⧉ نسخ ملخص النتيجة</button>
+    </div>
+    <p class="start-note">حمّل النتيجة أو انسخ ملخصها وأرسله إلى مدرّسك لتوثيق درجتك.</p>
+  </section>
+</main>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script>
+"use strict";
+/* ================= icons (inline SVG, stroke style) ================= */
+var ICONS = {
+  line:'<path d="M4 20 L20 4"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="1.6" fill="currentColor"/>',
+  circle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+  rect:'<rect x="4" y="6" width="16" height="12"/>',
+  trim:'<circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8 L20 19M8.2 16.2 L20 5"/>',
+  hatch:'<rect x="4" y="4" width="16" height="16"/><path d="M4 12 L12 4M4 20 L20 4M12 20 L20 12"/>',
+  move:'<path d="M12 3v18M3 12h18M12 3l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12l3-3M3 12l3 3M21 12l-3-3m3 3l-3 3"/>',
+  offset:'<rect x="3" y="3" width="13" height="13"/><path d="M8 21h13V8"/>',
+  mirror:'<path d="M12 3v18" stroke-dasharray="3 3"/><path d="M9 7 L4 12l5 5zM15 7l5 5-5 5z"/>',
+  array:'<circle cx="6" cy="6" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/>',
+  fillet:'<path d="M4 20V10a6 6 0 0 1 6-6h10"/>',
+  dim:'<path d="M3 17h18M3 17v-4M21 17v-4M3 15l4-1.6L3 11.8zM21 15l-4-1.6 4-1.6z" fill="currentColor" stroke="none"/><path d="M3 20h18"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  block:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/>',
+  xref:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/>',
+  plot:'<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/>',
+  purge:'<path d="M14 4l6 6M12 6l6 6-7 7H5v-6z"/><path d="M5 21h14"/>',
+  rotate:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/>',
+  copy:'<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>',
+  erase:'<path d="M5 15l9-10 6 6-7 7H8z"/><path d="M3 21h18"/>',
+  arc:'<path d="M4 20a11 11 0 0 1 16-11"/><circle cx="4" cy="20" r="1.5" fill="currentColor"/><circle cx="20" cy="9" r="1.5" fill="currentColor"/>',
+  table:'<rect x="4" y="4" width="16" height="16"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>'
+};
+function icon(name, size){
+  return '<svg width="'+(size||24)+'" height="'+(size||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
+}
+</script>
+<script>
+/* ================= question bank: AutoCAD 2021 =================
+   types: mcq (4 options) | tf | shortcut (4 options) | label (drag onto image)
+          bins (drag & drop classify) | order (drag steps) | hotspot (click tool)
+          match (command <-> function)                                        */
+var LEVELS = {
+  easy:  {name:"سهل",   desc:"أساسيات الواجهة وأوامر الرسم الأولى والاختصارات الشائعة.", minutes:10, bars:1},
+  medium:{name:"متوسط", desc:"أوامر التعديل والأبعاد والطبقات وقراءة المسقط المعماري.", minutes:12, bars:2},
+  hard:  {name:"صعب",   desc:"البلوكات والجداول وأنماط الأبعاد والقوالب والإخراج للطباعة.", minutes:15, bars:3}
+};
+var TYPE_NAMES = {
+  mcq:"اختيار من متعدد", tf:"صح أم خطأ", shortcut:"أكمل الاختصار",
+  label:"لصق على الصورة", bins:"سحب وإفلات", order:"ترتيب الخطوات",
+  hotspot:"انقر الأداة الصحيحة", match:"توصيل ومطابقة"
+};
+
+var BANK = {
+easy: [
+ {type:"mcq", skill:"أوامر الرسم", q:"أي أمر يُستخدم لرسم خط مستقيم بين نقطتين؟",
+  options:["LINE","CIRCLE","TRIM","HATCH"], answer:0,
+  explain:"أمر LINE يرسم قطاعات مستقيمة متصلة، واختصاره حرف L."},
+ {type:"tf", skill:"الاختصارات", q:"اختصار أمر LINE في أوتوكاد هو الحرف L.",
+  answer:true, explain:"صحيح، كتابة L ثم Enter تشغّل أمر LINE مباشرة."},
+ {type:"shortcut", skill:"الاختصارات", q:"أكمل اختصار أمر رسم الدائرة CIRCLE:", prompt:"Command: CIRCLE  →  shortcut =",
+  options:["C","CR","CI","CL"], answer:0,
+  explain:"اختصار CIRCLE هو حرف C فقط."},
+ {type:"label", skill:"الواجهة والأدوات", scene:"interface",
+  q:"اسحب اسم كل أداة وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
+  items:[{id:"line",label:"LINE — خط"},{id:"circle",label:"CIRCLE — دائرة"},{id:"rect",label:"RECTANGLE — مستطيل"},{id:"trim",label:"TRIM — قص"}],
+  slots:[{id:"s1",accept:"line",icon:"line",x:14,y:20},{id:"s2",accept:"circle",icon:"circle",x:38,y:20},{id:"s3",accept:"rect",icon:"rect",x:62,y:20},{id:"s4",accept:"trim",icon:"trim",x:86,y:20}],
+  explain:"من اليمين لليسار في الشريط: الخط، ثم الدائرة، ثم المستطيل، ثم مقص القص TRIM."},
+ {type:"mcq", skill:"إعدادات الرسم", q:"ماذا يفعل مفتاح F8 في أوتوكاد؟",
+  options:["يشغّل وضع Ortho لتقييد الحركة أفقيًا ورأسيًا","يشغّل الشبكة Grid","يفتح نافذة الطبقات","يحفظ الملف تلقائيًا"], answer:0,
+  explain:"F8 يبدّل وضع Ortho، بينما F7 للشبكة Grid وF9 للالتقاط Snap."},
+ {type:"bins", skill:"أوامر الرسم والتعديل", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+  bins:[{id:"draw",name:"✏️ أوامر رسم"},{id:"edit",name:"🛠️ أوامر تعديل"}],
+  items:[{id:"i1",label:"LINE",bin:"draw"},{id:"i2",label:"CIRCLE",bin:"draw"},{id:"i3",label:"MOVE",bin:"edit"},{id:"i4",label:"COPY",bin:"edit"}],
+  explain:"LINE وCIRCLE ينشئان عناصر جديدة، أما MOVE وCOPY فيعدّلان عناصر موجودة."},
+ {type:"tf", skill:"الملفات والحفظ", q:"امتداد ملف رسم أوتوكاد الأساسي هو dwt.",
+  answer:false, explain:"خطأ: الامتداد الأساسي لملف الرسم هو dwg، أما dwt فهو ملف القالب Template، وbak نسخة احتياطية تلقائية من الحفظ السابق."},
+ {type:"order", skill:"أوامر الرسم", q:"رتّب خطوات رسم دائرة بمعرفة نصف قطرها (اسحب الخطوات أو استخدم الأسهم):",
+  steps:["اكتب C واضغط Enter لتشغيل أمر CIRCLE","انقر لتحديد مركز الدائرة","اكتب قيمة نصف القطر","اضغط Enter لتأكيد الرسم"],
+  explain:"يبدأ الأمر بتحديد المركز، ثم إدخال نصف القطر وتأكيده بـ Enter."},
+ {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة القص TRIM في شريط الأدوات:",
+  target:"trim",
+  zones:[{id:"line",label:"أداة الخط LINE",icon:"line",x:12,y:26},{id:"circle",label:"أداة الدائرة CIRCLE",icon:"circle",x:30,y:26},
+         {id:"rect",label:"أداة المستطيل RECTANGLE",icon:"rect",x:48,y:26},{id:"trim",label:"أداة القص TRIM",icon:"trim",x:66,y:26},
+         {id:"hatch",label:"أداة التهشير HATCH",icon:"hatch",x:84,y:26},{id:"move",label:"أداة النقل MOVE",icon:"move",x:48,y:68}],
+  explain:"أيقونة TRIM على شكل مقص، ووظيفتها قص أجزاء العناصر عند حدود القطع."},
+ {type:"match", skill:"أوامر الرسم والتعديل", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+  pairs:[{id:"p1",left:"LINE",right:"رسم خط مستقيم"},{id:"p2",left:"CIRCLE",right:"رسم دائرة"},
+         {id:"p3",left:"MOVE",right:"نقل عنصر من مكانه"},{id:"p4",left:"ERASE",right:"حذف عناصر من الرسم"}],
+  explain:"هذه أربعة من أكثر الأوامر استخدامًا في بداية أي رسم."},
+ {type:"mcq", skill:"واجهة البرنامج", q:"أين تجد أزرار Snap وGrid وOrtho في نافذة أوتوكاد؟",
+  options:["في شريط الحالة Status Bar أسفل النافذة","في قائمة التطبيق Application Menu","داخل نافذة الأوامر Command Window","في تبويب Layout فقط"], answer:0,
+  explain:"شريط الحالة أسفل النافذة يجمع أدوات الرسم المساعدة مثل Snap وGrid وOrtho وObject Snap."},
+ {type:"tf", skill:"الالتقاط Snap", q:"خاصية Object Snap (OSNAP) تلتقط نقاطًا دقيقة مثل نهاية الخط ومركز الدائرة.",
+  answer:true, explain:"صحيح، وتفعيلها بمفتاح F3 يجعل الرسم دقيقًا عند توصيل العناصر ببعضها."},
+ {type:"mcq", skill:"الملفات والحفظ", q:"لحفظ عملك الحالي بسرعة أثناء الرسم تستخدم الاختصار:",
+  options:["Ctrl+S","Ctrl+P","Ctrl+O","Ctrl+N"], answer:0,
+  explain:"Ctrl+S يحفظ الملف، وCtrl+P للطباعة، وCtrl+O لفتح ملف، وCtrl+N لبدء رسم جديد."},
+ {type:"tf", skill:"الاختصارات", q:"أمر UNDO بالاختصار Ctrl+Z يتراجع عن آخر إجراء نفّذته في الرسم.",
+  answer:true, explain:"صحيح، ويمكن تكراره للتراجع خطوات متتالية إلى الوراء."},
+ {type:"shortcut", skill:"الاختصارات", q:"أكمل اختصار أمر الحذف ERASE:", prompt:"Command: ERASE  →  shortcut =",
+  options:["E","ER","ES","DEL"], answer:0,
+  explain:"اختصار ERASE هو حرف E، ومفتاح Delete يحذف العناصر المحددة أيضًا."},
+ {type:"label", skill:"الواجهة والأدوات", scene:"interface",
+  q:"اسحب اسم كل أداة وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
+  items:[{id:"arc",label:"ARC — قوس"},{id:"move",label:"MOVE — نقل"},{id:"copy",label:"COPY — نسخ"},{id:"erase",label:"ERASE — حذف"}],
+  slots:[{id:"s1",accept:"arc",icon:"arc",x:14,y:20},{id:"s2",accept:"move",icon:"move",x:38,y:20},{id:"s3",accept:"copy",icon:"copy",x:62,y:20},{id:"s4",accept:"erase",icon:"erase",x:86,y:20}],
+  explain:"القوس المنحني لأداة ARC، والأسهم الأربعة للنقل MOVE، والمربعان المتداخلان للنسخ COPY، والممحاة للحذف ERASE."},
+ {type:"mcq", skill:"واجهة البرنامج", q:"الضغط المستمر على عجلة الفأرة مع السحب داخل منطقة الرسم يفعل:",
+  options:["إزاحة العرض PAN دون تحريك العناصر","حذف العناصر المحددة","تدوير العناصر حول مركزها","نسخ العناصر المحددة"], answer:0,
+  explain:"PAN يحرّك مجال الرؤية فقط لاستعراض أجزاء الرسم، ولا يغيّر أماكن العناصر نفسها."},
+ {type:"bins", skill:"أوامر الرسم والتعديل", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+  bins:[{id:"draw",name:"✏️ أوامر رسم"},{id:"edit",name:"🛠️ أوامر تعديل"}],
+  items:[{id:"i1",label:"ARC — قوس",bin:"draw"},{id:"i2",label:"RECTANGLE — مستطيل",bin:"draw"},{id:"i3",label:"ROTATE — تدوير",bin:"edit"},{id:"i4",label:"ERASE — حذف",bin:"edit"}],
+  explain:"ARC وRECTANGLE ينشئان عناصر جديدة، أما ROTATE وERASE فيتعاملان مع عناصر موجودة أصلًا."},
+ {type:"tf", skill:"أوامر الرسم", q:"أمر LINE يغلق الشكل تلقائيًا ويتوقف بعد رسم قطعة مستقيمة واحدة.",
+  answer:false, explain:"خطأ: يستمر LINE في رسم قطاعات متصلة حتى تضغط Enter أو Esc، وخيار Close يغلق الشكل بالعودة إلى نقطة البداية."},
+ {type:"order", skill:"أوامر الرسم", q:"رتّب خطوات رسم مستطيل بأمر RECTANGLE (اسحب الخطوات أو استخدم الأسهم):",
+  steps:["شغّل أمر RECTANGLE بكتابة REC ثم Enter","انقر لتحديد نقطة الركن الأول","حرّك المؤشر قطريًا نحو الركن المقابل","انقر لتحديد الركن المقابل وإنهاء المستطيل"],
+  explain:"RECTANGLE يرسم المستطيل من ركنين متقابلين قطريًا، واختصاره REC."},
+ {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة النسخ COPY في شريط الأدوات:",
+  target:"copy",
+  zones:[{id:"line",label:"أداة الخط LINE",icon:"line",x:12,y:26},{id:"arc",label:"أداة القوس ARC",icon:"arc",x:30,y:26},
+         {id:"rect",label:"أداة المستطيل RECTANGLE",icon:"rect",x:48,y:26},{id:"copy",label:"أداة النسخ COPY",icon:"copy",x:66,y:26},
+         {id:"erase",label:"أداة الحذف ERASE",icon:"erase",x:84,y:26},{id:"move",label:"أداة النقل MOVE",icon:"move",x:48,y:68}],
+  explain:"أيقونة COPY على شكل مربعين متداخلين، ووظيفتها إنشاء نسخة من العنصر مع بقاء الأصل في مكانه."},
+ {type:"match", skill:"أوامر الرسم والتعديل", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+  pairs:[{id:"p1",left:"RECTANGLE",right:"رسم مستطيل بركنين متقابلين"},{id:"p2",left:"UNDO",right:"التراجع عن آخر إجراء"},
+         {id:"p3",left:"ZOOM",right:"تكبير مجال العرض أو تصغيره"},{id:"p4",left:"PAN",right:"إزاحة مجال الرؤية دون تحريك العناصر"}],
+  explain:"RECTANGLE للرسم، وUNDO للتراجع، وZOOM وPAN للتحكم في مجال الرؤية فقط."},
+ {type:"mcq", skill:"واجهة البرنامج", q:"التبويب الرئيسي الذي يجمع أدوات الرسم والتعديل في شريط Ribbon هو:",
+  options:["Home — الرئيسية","Insert — إدراج","Annotate — تعليق","View — عرض"], answer:0,
+  explain:"تبويب Home يضم لوحتي Draw للرسم وModify للتعديل، بينما Annotate للنصوص والأبعاد."},
+ {type:"tf", skill:"إعدادات الرسم", q:"مفتاح F7 يشغّل شبكة النقاط المرجعية Grid أو يخفيها.",
+  answer:true, explain:"صحيح، والشبكة مرجع بصري يساعد على تقدير المواضع ولا يظهر في الطباعة."}
+],
+medium: [
+ {type:"mcq", skill:"أوامر التعديل", q:"ما الفرق الأساسي بين أمري MOVE وCOPY؟",
+  options:["MOVE ينقل العنصر الأصلي، وCOPY يترك الأصل وينشئ نسخة","MOVE ينسخ العنصر، وCOPY ينقله","لا يوجد فرق بينهما","COPY يعمل على النصوص فقط"], answer:0,
+  explain:"MOVE يغيّر مكان العنصر نفسه، بينما COPY يبقي الأصل في مكانه وينشئ نسخة جديدة."},
+ {type:"tf", skill:"أوامر التعديل", q:"أمر OFFSET ينشئ نسخة موازية للعنصر على مسافة محددة منه.",
+  answer:true, explain:"صحيح، وهو أساسي لرسم الحوائط بسمكها والخطوط الموازية."},
+ {type:"shortcut", skill:"الاختصارات", q:"أكمل اختصار أمر القص TRIM:", prompt:"Command: TRIM  →  shortcut =",
+  options:["TR","TM","TI","TC"], answer:0,
+  explain:"اختصار TRIM هو TR، أما حرف T وحده فيشغّل أمر النص MTEXT."},
+ {type:"label", skill:"قراءة المسقط", scene:"plan",
+  q:"اسحب اسم كل عنصر معماري وأفلته على مكانه الصحيح في المسقط:",
+  items:[{id:"door",label:"باب"},{id:"window",label:"شباك"},{id:"wall",label:"حائط"},{id:"axis",label:"محور"}],
+  slots:[{id:"s1",accept:"window",x:50,y:12},{id:"s2",accept:"wall",x:88,y:48},{id:"s3",accept:"axis",x:12,y:48},{id:"s4",accept:"door",x:34,y:88}],
+  explain:"الشباك يظهر كخطوط متوازية داخل الحائط، والباب بقوس يوضح اتجاه الفتح، والمحور خط متقطع طويل ينتهي بدائرة."},
+ {type:"mcq", skill:"أدوات الرسم", q:"أي أداة ترسم قوسًا Arc بثلاث نقاط تمر بها؟",
+  options:["ARC","ELLIPSE","SPLINE","POINT"], answer:0,
+  explain:"ARC يرسم قوسًا دائريًا، بينما ELLIPSE للقطع الناقص وSPLINE للمنحنيات الحرة."},
+ {type:"bins", skill:"الأبعاد والتعديل", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+  bins:[{id:"edit",name:"🛠️ أوامر تعديل"},{id:"dim",name:"📐 أوامر أبعاد"}],
+  items:[{id:"i1",label:"TRIM — قص",bin:"edit"},{id:"i2",label:"EXTEND — مدّ",bin:"edit"},
+         {id:"i3",label:"DIMLINEAR — بُعد خطي",bin:"dim"},{id:"i4",label:"DIMALIGNED — بُعد مائل",bin:"dim"}],
+  explain:"TRIM وEXTEND يعدّلان حدود العناصر، بينما أوامر DIM تضع الأبعاد على الرسم."},
+ {type:"tf", skill:"أوامر التعديل", q:"أمر FILLET يصنع شطفة مستقيمة (قطعًا مائلًا) بين خطين متقاطعين.",
+  answer:false, explain:"خطأ: FILLET يصنع استدارة (قوسًا) بنصف قطر، أما الشطفة المستقيمة فهي بأمر CHAMFER."},
+ {type:"order", skill:"أوامر التعديل", q:"رتّب خطوات تنفيذ أمر OFFSET (اسحب الخطوات أو استخدم الأسهم):",
+  steps:["شغّل أمر OFFSET بكتابة O ثم Enter","أدخل مسافة الإزاحة واضغط Enter","اختر العنصر المراد إزاحته","انقر في الجهة التي تريد ظهور النسخة فيها"],
+  explain:"في OFFSET تُدخل المسافة أولًا، ثم تختار العنصر وتحدد جهة النسخة الموازية."},
+ {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة التهشير HATCH في شريط الأدوات:",
+  target:"hatch",
+  zones:[{id:"offset",label:"أداة الإزاحة OFFSET",icon:"offset",x:12,y:26},{id:"mirror",label:"أداة المرآة MIRROR",icon:"mirror",x:30,y:26},
+         {id:"array",label:"أداة المصفوفة ARRAY",icon:"array",x:48,y:26},{id:"hatch",label:"أداة التهشير HATCH",icon:"hatch",x:66,y:26},
+         {id:"fillet",label:"أداة الاستدارة FILLET",icon:"fillet",x:84,y:26},{id:"dim",label:"أداة البعد الخطي DIMLINEAR",icon:"dim",x:48,y:68}],
+  explain:"أيقونة HATCH مربع مملوء بخطوط مائلة، وتُستخدم لتهشير القطاعات والمساحات المغلقة."},
+ {type:"match", skill:"أوامر التعديل", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+  pairs:[{id:"p1",left:"OFFSET",right:"نسخة موازية بمسافة محددة"},{id:"p2",left:"ARRAY",right:"تكرار العنصر في نمط منتظم"},
+         {id:"p3",left:"ROTATE",right:"تدوير العنصر حول نقطة"},{id:"p4",left:"FILLET",right:"استدارة ركن بنصف قطر محدد"}],
+  explain:"أربعة أوامر تعديل أساسية تتحكم في نسخ العناصر وتحويلها."},
+ {type:"mcq", skill:"النصوص", q:"أي أمر ينشئ فقرة نصية متعددة الأسطر داخل صندوق قابل للتحرير؟",
+  options:["MTEXT","TABLE","HATCH","DIMLINEAR"], answer:0,
+  explain:"MTEXT (اختصاره T) للنصوص متعددة الأسطر، ويتحكم في خطها وحجمها نمط النص Text Style."},
+ {type:"tf", skill:"الطبقات والتنظيم", q:"الطبقات Layers تتحكم في لون العناصر ونوع خطها وإظهارها أو إخفائها.",
+  answer:true, explain:"صحيح، وتنظيم الرسم على طبقات (حوائط، أبواب، أبعاد…) أساس أي ملف احترافي."},
+ {type:"mcq", skill:"أوامر التعديل", q:"أمر MIRROR يعكس العنصر حول:",
+  options:["محور انعكاس تحدّده بنقطتين","مركز الرسم دائمًا","نقطة الأصل 0,0 فقط","حافة الشاشة"], answer:0,
+  explain:"تحدّد نقطتين يمر بهما محور الانعكاس الوهمي، ثم تختار الاحتفاظ بالعنصر الأصلي أو حذفه."},
+ {type:"tf", skill:"أوامر التعديل", q:"أمر SCALE يغيّر حجم العنصر بعامل قياس حول نقطة أساس، فعامل أكبر من 1 يكبّر وأصغر من 1 يصغّر.",
+  answer:true, explain:"صحيح، ونقطة الأساس هي النقطة الثابتة التي يتم التكبير أو التصغير بالنسبة إليها."},
+ {type:"shortcut", skill:"الاختصارات", q:"أكمل اختصار أمر الإزاحة الموازية OFFSET:", prompt:"Command: OFFSET  →  shortcut =",
+  options:["O","OF","OS","OT"], answer:0,
+  explain:"اختصار OFFSET هو حرف O، أما OS فيفتح إعدادات الالتقاط Object Snap."},
+ {type:"label", skill:"الواجهة والأدوات", scene:"interface",
+  q:"اسحب اسم كل أداة تعديل وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
+  items:[{id:"offset",label:"OFFSET — إزاحة"},{id:"mirror",label:"MIRROR — مرآة"},{id:"array",label:"ARRAY — مصفوفة"},{id:"fillet",label:"FILLET — استدارة"}],
+  slots:[{id:"s1",accept:"offset",icon:"offset",x:14,y:20},{id:"s2",accept:"mirror",icon:"mirror",x:38,y:20},{id:"s3",accept:"array",icon:"array",x:62,y:20},{id:"s4",accept:"fillet",icon:"fillet",x:86,y:20}],
+  explain:"المربعان المزاحان للإزاحة OFFSET، والمثلثان المتقابلان للمرآة MIRROR، والنقاط المنتظمة للمصفوفة ARRAY، والركن المستدير لـ FILLET."},
+ {type:"mcq", skill:"أوامر التعديل", q:"لعمل شطفة مستقيمة بمسافتين محددتين على ركن تستخدم أمر:",
+  options:["CHAMFER","FILLET","TRIM","BREAK"], answer:0,
+  explain:"CHAMFER يقطع الركن بخط مائل بمسافتين، بينما FILLET يستدير الركن بقوس له نصف قطر."},
+ {type:"bins", skill:"الأبعاد والتعديل", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+  bins:[{id:"edit",name:"🛠️ أوامر تعديل"},{id:"dim",name:"📐 أوامر أبعاد"}],
+  items:[{id:"i1",label:"SCALE — تغيير الحجم",bin:"edit"},{id:"i2",label:"STRETCH — مطّ العنصر",bin:"edit"},
+         {id:"i3",label:"DIMRADIUS — بُعد نصف القطر",bin:"dim"},{id:"i4",label:"DIMDIAMETER — بُعد القطر",bin:"dim"}],
+  explain:"SCALE وSTRETCH يغيّران العناصر نفسها، بينما DIMRADIUS وDIMDIAMETER يضعان أبعادًا على الأقواس والدوائر."},
+ {type:"tf", skill:"أوامر التعديل", q:"خيار Polar في أمر ARRAY يكرّر العناصر في صفوف وأعمدة منتظمة.",
+  answer:false, explain:"خطأ: خيار Polar يكرّر العناصر حول نقطة مركزية، أما الصفوف والأعمدة فهي خيار Rectangular."},
+ {type:"order", skill:"أوامر التعديل", q:"رتّب خطوات تنفيذ أمر MIRROR (اسحب الخطوات أو استخدم الأسهم):",
+  steps:["شغّل أمر MIRROR بكتابة MI ثم Enter","اختر العناصر المراد عكسها واضغط Enter","حدّد النقطة الأولى لمحور الانعكاس","حدّد النقطة الثانية واختر الاحتفاظ بالأصل أو حذفه"],
+  explain:"محور الانعكاس خط وهمي يمر بالنقطتين اللتين تحدّدهما، ويظهر العنصر المعكوس على الجهة الأخرى منه."},
+ {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة المصفوفة ARRAY في شريط الأدوات:",
+  target:"array",
+  zones:[{id:"offset",label:"أداة الإزاحة OFFSET",icon:"offset",x:12,y:26},{id:"mirror",label:"أداة المرآة MIRROR",icon:"mirror",x:30,y:26},
+         {id:"fillet",label:"أداة الاستدارة FILLET",icon:"fillet",x:48,y:26},{id:"array",label:"أداة المصفوفة ARRAY",icon:"array",x:66,y:26},
+         {id:"rotate",label:"أداة التدوير ROTATE",icon:"rotate",x:84,y:26},{id:"dim",label:"أداة البعد الخطي DIMLINEAR",icon:"dim",x:48,y:68}],
+  explain:"أيقونة ARRAY على شكل نقاط مرتبة في صفوف وأعمدة، وتكرّر العنصر في نمط منتظم مستطيل أو قطبي."},
+ {type:"match", skill:"أوامر التعديل", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+  pairs:[{id:"p1",left:"EXTEND",right:"مدّ عنصر حتى حدّ مقابل"},{id:"p2",left:"CHAMFER",right:"شطفة مستقيمة على ركن"},
+         {id:"p3",left:"SCALE",right:"تغيير الحجم بعامل قياس"},{id:"p4",left:"MIRROR",right:"انعكاس العنصر حول محور"}],
+  explain:"EXTEND عكس TRIM، وCHAMFER للشطفة، وSCALE للحجم، وMIRROR للانعكاس."},
+ {type:"mcq", skill:"الطبقات والتنظيم", q:"قفل الطبقة Lock في مدير الطبقات يعني أن عناصرها:",
+  options:["تبقى ظاهرة لكن لا يمكن تعديلها","تختفي من الرسم تمامًا","تُحذف عند حفظ الملف","تتحول تلقائيًا إلى بلوك واحد"], answer:0,
+  explain:"القفل يحمي عناصر الطبقة من التعديل مع بقائها ظاهرة كمرجع، أما الإخفاء والتجميد فيخفيانها عن العرض."},
+ {type:"tf", skill:"الأبعاد والتعديل", q:"أمر DIMANGULAR يضع بُعدًا زاويًا يقيس الزاوية بين خطين بالدرجات.",
+  answer:true, explain:"صحيح، ويُستخدم أيضًا لقياس زاوية قوس أو الزاوية بين ثلاثة نقاط."}
+],
+hard: [
+ {type:"mcq", skill:"إدارة الرسم", q:"أي أمر يدمج خطوطًا متصلة الأطراف في Polyline واحد بخيار Join؟",
+  options:["PEDIT","EXPLODE","BREAK","ALIGN"], answer:0,
+  explain:"PEDIT يحرّر الـ Polyline وخيار Join فيه يضم القطاعات المتصلة في عنصر واحد، بينما EXPLODE يفكك العناصر."},
+ {type:"tf", skill:"أوامر التعديل", q:"أمر STRETCH ينقل العنصر بالكامل دائمًا ولا يغيّر شكله مهما كانت طريقة اختياره.",
+  answer:false, explain:"خطأ: STRETCH يحرّك النقاط الواقعة داخل نافذة العبور Crossing Window ويُبقي النقاط خارجها ثابتة، فيطيل العنصر أو يقصّره بدل نقله بالكامل."},
+ {type:"shortcut", skill:"البلوكات", q:"أكمل اختصار أمر Write Block لحفظ بلوك كملف مستقل:", prompt:"Command: WBLOCK  →  shortcut =",
+  options:["W","WB","BK","BL"], answer:0,
+  explain:"اختصار WBLOCK هو W، ويحفظ البلوك أو العناصر المختارة في ملف dwg مستقل لاستخدامه في رسومات أخرى."},
+ {type:"label", skill:"الواجهة والأدوات", scene:"interface",
+  q:"اسحب اسم كل أداة متقدمة وأفلته على أيقونتها الصحيحة:",
+  items:[{id:"block",label:"INSERT BLOCK — إدراج بلوك"},{id:"layers",label:"LAYER PROPERTIES — خصائص الطبقات"},
+         {id:"dim",label:"DIMLINEAR — بُعد خطي"},{id:"hatch",label:"HATCH — تهشير"}],
+  slots:[{id:"s1",accept:"block",icon:"block",x:14,y:20},{id:"s2",accept:"layers",icon:"layers",x:38,y:20},
+         {id:"s3",accept:"dim",icon:"dim",x:62,y:20},{id:"s4",accept:"hatch",icon:"hatch",x:86,y:20}],
+  explain:"المكعب للبلوكات، والطبقات المتراكبة لخصائص الطبقات، وسهم البُعد للأبعاد الخطية، والمربع المخطط للتهشير."},
+ {type:"mcq", skill:"الأبعاد", q:"لضبط شكل أسهم الأبعاد وارتفاع نص البُعد ومسافات خطوط الامتداد، تعدّل:",
+  options:["نمط البُعد Dimension Style بأمر DIMSTYLE","نمط الجدول Table Style","خصائص الطبقة Layer","مساحة العمل Workspace"], answer:0,
+  explain:"DIMSTYLE يدير أنماط الأبعاد كاملة: الأسهم والنص والوحدات والمقياس العام للبُعد."},
+ {type:"bins", skill:"إدارة الرسم والإخراج", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+  bins:[{id:"org",name:"🗂️ تنظيم الرسم"},{id:"out",name:"🖨️ إخراج وطباعة"}],
+  items:[{id:"i1",label:"LAYER — الطبقات",bin:"org"},{id:"i2",label:"BLOCK — إنشاء بلوك",bin:"org"},
+         {id:"i3",label:"PLOT — طباعة",bin:"out"},{id:"i4",label:"EXPORTPDF — تصدير PDF",bin:"out"}],
+  explain:"LAYER وBLOCK ينظّمان محتوى الرسم، بينما PLOT وEXPORTPDF يجهّزانه للإخراج على الورق أو كملف PDF."},
+ {type:"tf", skill:"البلوكات", q:"تُفتح أداة Design Center بالاختصار Ctrl+1، وتتيح سحب بلوكات وطبقات وأنماط من ملفات رسم أخرى إلى رسمك الحالي.",
+  answer:false, explain:"خطأ في الاختصار: Design Center تُفتح بـ Ctrl+2، أما Ctrl+1 فيفتح لوحة الخصائص Properties. ووظيفتها فعلًا سحب البلوكات والطبقات والأنماط من ملفات أخرى."},
+ {type:"order", skill:"الإخراج والطباعة", q:"رتّب خطوات طباعة لوحة بمقياس رسم محدد (اسحب الخطوات أو استخدم الأسهم):",
+  steps:["افتح نافذة الطباعة بأمر PLOT","اختر الطابعة ومقاس الورق","حدّد منطقة الطباعة ومقياس الرسم","عاين اللوحة بـ Preview ثم اطبع"],
+  explain:"المعاينة قبل الطباعة تكشف أخطاء المقياس والهوامش قبل إهدار الورق."},
+ {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة خصائص الطبقات Layer Properties:",
+  target:"layers",
+  zones:[{id:"block",label:"أداة إدراج البلوك INSERT BLOCK",icon:"block",x:12,y:26},{id:"xref",label:"أداة المراجع الخارجية XREF",icon:"xref",x:30,y:26},
+         {id:"layers",label:"أداة خصائص الطبقات LAYER PROPERTIES",icon:"layers",x:48,y:26},{id:"purge",label:"أداة التنظيف PURGE",icon:"purge",x:66,y:26},
+         {id:"plot",label:"أداة الطباعة PLOT",icon:"plot",x:84,y:26},{id:"dim",label:"أداة البعد الخطي DIMLINEAR",icon:"dim",x:48,y:68}],
+  explain:"أيقونة الطبقات على شكل أوراق متراكبة، وتفتح مدير الطبقات للتحكم في الألوان وأنواع الخطوط."},
+ {type:"match", skill:"إدارة الرسم", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+  pairs:[{id:"p1",left:"WBLOCK",right:"حفظ بلوك في ملف dwg مستقل"},{id:"p2",left:"TABLE",right:"إنشاء جدول بصفوف وأعمدة"},
+         {id:"p3",left:"SPLINE",right:"رسم منحنى حر بنقاط تحكم"},{id:"p4",left:"JOIN",right:"ضم عناصر متصلة في عنصر واحد"}],
+  explain:"أوامر متقدمة من محاور الدورة: البلوكات والجداول والمنحنيات ودمج العناصر."},
+ {type:"mcq", skill:"الجداول", q:"لإدراج جدول كميات بصفوف وأعمدة قابلة للتحرير داخل اللوحة تستخدم أمر:",
+  options:["TABLE","MTEXT","HATCH","BLOCK"], answer:0,
+  explain:"TABLE ينشئ جدولًا يتحكم في مظهره نمط الجدول Table Style، وهو مناسب لجداول الكميات والتشطيبات."},
+ {type:"tf", skill:"الملفات والقوالب", q:"ملف القالب Template امتداده dwt ويحفظ الطبقات والأنماط الجاهزة لبدء رسومات جديدة.",
+  answer:true, explain:"صحيح، والبدء من قالب معدّ مسبقًا يوفّر إعادة ضبط الطبقات وأنماط النصوص والأبعاد في كل ملف."},
+ {type:"mcq", skill:"إدارة الرسم", q:"ميزة المرجع الخارجي XREF عن إدراج بلوك عادي هي أنه:",
+  options:["يبقى مرتبطًا بملفه الأصلي ويتحدّث عند تعديله","لا يمكن حذفه من الرسم أبدًا","يُطبع بألوان مختلفة دائمًا","يمنع حفظ الملف حتى فكّ ارتباطه"], answer:0,
+  explain:"XREF يربط ملف رسم خارجيًا كمرجع، فتنعكس تعديلات الملف الأصلي على رسمك عند إعادة تحميله."},
+ {type:"tf", skill:"إدارة الرسم", q:"أمر PURGE يحذف العناصر المرسومة غير المستخدمة من مساحة الرسم.",
+  answer:false, explain:"خطأ: PURGE يحذف التعريفات غير المستخدمة مثل الطبقات والبلوكات والأنماط الفارغة، ولا يمسّ أي عنصر مرسوم."},
+ {type:"shortcut", skill:"إدارة الرسم", q:"أكمل اختصار أمر التنظيف PURGE:", prompt:"Command: PURGE  →  shortcut =",
+  options:["PU","PG","PR","PE"], answer:0,
+  explain:"اختصار PURGE هو PU، أما PE فهو اختصار أمر تحرير الـ Polyline وهو PEDIT."},
+ {type:"label", skill:"الواجهة والأدوات", scene:"interface",
+  q:"اسحب اسم كل أداة متقدمة وأفلته على أيقونتها الصحيحة:",
+  items:[{id:"xref",label:"XREF — مرجع خارجي"},{id:"purge",label:"PURGE — تنظيف"},{id:"plot",label:"PLOT — طباعة"},{id:"table",label:"TABLE — جدول"}],
+  slots:[{id:"s1",accept:"xref",icon:"xref",x:14,y:20},{id:"s2",accept:"purge",icon:"purge",x:38,y:20},{id:"s3",accept:"plot",icon:"plot",x:62,y:20},{id:"s4",accept:"table",icon:"table",x:86,y:20}],
+  explain:"حلقات الربط للمرجع الخارجي XREF، وأداة التنظيف لـ PURGE، والطابعة لـ PLOT، والشبكة المقسمة للجدول TABLE."},
+ {type:"mcq", skill:"الإخراج والطباعة", q:"لإظهار الرسم نفسه بمقياسين مختلفين على لوحة واحدة تستخدم:",
+  options:["منفذي عرض Viewports بمقياس مختلف في Layout","طبقتين مختلفتين للرسم نفسه","ملفين منفصلين حتمًا لكل مقياس","أمر SCALE على كل عناصر الرسم"], answer:0,
+  explain:"كل Viewport نافذة على مساحة النموذج Model Space بمقياسها الخاص، فيظهر الرسم بمقاييس متعددة على اللوحة نفسها."},
+ {type:"bins", skill:"إدارة الرسم", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+  bins:[{id:"blocks",name:"🧩 بلوكات ومراجع"},{id:"dims",name:"📐 أبعاد متقدمة"}],
+  items:[{id:"i1",label:"ATTDEF — تعريف سمة",bin:"blocks"},{id:"i2",label:"XREF — مرجع خارجي",bin:"blocks"},
+         {id:"i3",label:"DIMCONTINUE — بُعد متسلسل",bin:"dims"},{id:"i4",label:"DIMBASELINE — بُعد من خط أساس",bin:"dims"}],
+  explain:"ATTDEF وXREF من أدوات البلوكات والمراجع، بينما DIMCONTINUE وDIMBASELINE يبنيان سلاسل أبعاد متصلة أو من خط أساس واحد."},
+ {type:"tf", skill:"البلوكات", q:"سمات البلوك Attributes تخزّن بيانات مثل رقم الباب ونوعه، ويمكن استخراجها في جداول حصر.",
+  answer:true, explain:"صحيح، ولهذا تُستخدم البلوكات ذات السمات في حصر الأبواب والشبابيك والعناصر المتكررة."},
+ {type:"order", skill:"البلوكات", q:"رتّب خطوات إنشاء بلوك بأمر BLOCK (اسحب الخطوات أو استخدم الأسهم):",
+  steps:["شغّل أمر BLOCK بكتابة B ثم Enter","اكتب اسمًا واضحًا للبلوك","حدّد نقطة الأساس التي سيُدرج البلوك منها","اختر عناصر البلوك ثم اضغط OK لإنشائه"],
+  explain:"نقطة الأساس هي مقبض إدراج البلوك، واختيارها بدقة (كمنتصف الباب) يسهّل وضعه في مكانه الصحيح كل مرة."},
+ {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة الطباعة PLOT في شريط الأدوات:",
+  target:"plot",
+  zones:[{id:"xref",label:"أداة المراجع الخارجية XREF",icon:"xref",x:12,y:26},{id:"purge",label:"أداة التنظيف PURGE",icon:"purge",x:30,y:26},
+         {id:"table",label:"أداة الجدول TABLE",icon:"table",x:48,y:26},{id:"layers",label:"أداة خصائص الطبقات LAYER PROPERTIES",icon:"layers",x:66,y:26},
+         {id:"plot",label:"أداة الطباعة PLOT",icon:"plot",x:84,y:26},{id:"block",label:"أداة إدراج البلوك INSERT BLOCK",icon:"block",x:48,y:68}],
+  explain:"أيقونة PLOT على شكل طابعة، وتفتح نافذة إعدادات الطباعة لاختيار الطابعة والورق والمقياس."},
+ {type:"match", skill:"إدارة الرسم", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+  pairs:[{id:"p1",left:"XREF",right:"ربط ملف رسم خارجي كمرجع"},{id:"p2",left:"PURGE",right:"حذف تعريفات غير مستخدمة من الملف"},
+         {id:"p3",left:"ATTDEF",right:"تعريف سمة بيانات داخل بلوك"},{id:"p4",left:"VIEWPORT",right:"منفذ عرض بمقياس محدد في Layout"}],
+  explain:"أدوات متقدمة لإدارة الملفات الكبيرة: المراجع والتنظيف وسمات البلوكات ومنافذ العرض."},
+ {type:"mcq", skill:"الإخراج والطباعة", q:"جدول أنماط الطباعة المعتمد على ألوان العناصر امتداد ملفه:",
+  options:["CTB","DWG","DWT","BAK"], answer:0,
+  explain:"ملف CTB يربط كل لون في الرسم بلون وسمك خط عند الطباعة، بينما DWG للرسم وDWT للقالب وBAK نسخة احتياطية."},
+ {type:"tf", skill:"البلوكات", q:"إعادة تعريف بلوك في الرسم لا تؤثر على النسخ المدرجة منه سابقًا.",
+  answer:false, explain:"خطأ: كل النسخ المدرجة مراجع لتعريف واحد، فتتحدّث جميعها تلقائيًا عند إعادة تعريف البلوك."}
+]
+};
+</script>
+<script>
+/* ================= helpers & state ================= */
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function fmtTime(sec){ sec=Math.max(0,sec); var m=Math.floor(sec/60), s=sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+function toast(msg){
+  var t=document.createElement("div"); t.className="toast"; t.textContent=msg;
+  $("#toast-root").appendChild(t);
+  setTimeout(function(){ t.remove(); }, 2600);
+}
+
+var state = {
+  level:"easy", name:"", seat:"", year:"", department:"", group:"",
+  questions:[], answers:{}, current:0,
+  timerId:null, secondsLeft:0, secondsTotal:0, startedAt:0, finished:false,
+  selectedChip:null, selectedMatch:null, results:null
+};
+
+/* ================= CAD scene backgrounds (drawn SVG) ================= */
+function planSVG(meet){
+  return '<svg class="bg plan" viewBox="0 0 640 420" preserveAspectRatio="'+(meet?'xMidYMid meet':'none')+'" aria-hidden="true">'
+  + '<defs><pattern id="gridp" width="32" height="32" patternUnits="userSpaceOnUse">'
+  + '<path d="M32 0H0V32" fill="none" stroke="#1d4568" stroke-width="1"/></pattern></defs>'
+  + '<rect width="640" height="420" fill="url(#gridp)"/>'
+  /* axes */
+  + '<line x1="77" y1="18" x2="77" y2="402" stroke="#00b2a9" stroke-width="1.6" stroke-dasharray="16 6 3 6"/>'
+  + '<circle cx="77" cy="392" r="15" fill="#0d2740" stroke="#00b2a9" stroke-width="2"/>'
+  + '<text x="77" y="398" fill="#00b2a9" font-size="15" text-anchor="middle" font-family="monospace">A</text>'
+  + '<line x1="30" y1="52" x2="610" y2="52" stroke="#00b2a9" stroke-width="1.2" stroke-dasharray="16 6 3 6" opacity=".55"/>'
+  /* outer walls (double line) */
+  + '<g stroke="#dceefb" stroke-width="3" fill="none">'
+  + '<rect x="120" y="52" width="430" height="318"/>'
+  + '<rect x="134" y="66" width="402" height="290" stroke-width="1.6"/>'
+  /* inner walls */
+  + '<path d="M340 66 V220 M340 262 V356 M134 240 H300 M368 240 H536" stroke-width="2.4"/>'
+  + '</g>'
+  /* window on top wall: parallel lines + gap */
+  + '<g stroke="#7fd4ff" stroke-width="2.4"><rect x="252" y="50" width="150" height="18" fill="#0d2740"/>'
+  + '<line x1="252" y1="56" x2="402" y2="56"/><line x1="252" y1="62" x2="402" y2="62"/></g>'
+  /* door bottom wall: leaf + swing arc */
+  + '<g stroke="#ffb066" stroke-width="2.6" fill="none">'
+  + '<rect x="196" y="354" width="86" height="18" fill="#0d2740" stroke="none"/>'
+  + '<line x1="200" y1="370" x2="200" y2="288"/><path d="M200 288 A82 82 0 0 1 282 370" stroke-dasharray="5 4"/></g>'
+  /* dimension line bottom */
+  + '<g stroke="#8fb6d6" stroke-width="1.4"><line x1="120" y1="398" x2="550" y2="398"/>'
+  + '<path d="M120 398 l12-3.4 v6.8zM550 398 l-12-3.4 v6.8z" fill="#8fb6d6"/>'
+  + '<line x1="120" y1="376" x2="120" y2="404"/><line x1="550" y1="376" x2="550" y2="404"/></g>'
+  + '<text x="335" y="392" fill="#8fb6d6" font-size="14" text-anchor="middle" font-family="monospace">4300</text>'
+  + '<text x="452" y="160" fill="#5d84a5" font-size="17" text-anchor="middle">غرفة نوم</text>'
+  + '<text x="237" y="160" fill="#5d84a5" font-size="17" text-anchor="middle">ريسبشن</text>'
+  + '<text x="452" y="305" fill="#5d84a5" font-size="17" text-anchor="middle">مطبخ</text>'
+  + '</svg>';
+}
+function interfaceSVG(slotIcons){
+  var cells = slotIcons.map(function(ic, i){
+    var x = 14 + i*24; /* matches slot x positions */
+    return '<g transform="translate('+(x*6.4-26)+',38)" color="#dceefb">'
+      + '<rect x="-6" y="-14" width="64" height="64" rx="10" fill="rgba(255,255,255,.05)" stroke="#3f6d96" stroke-width="1.6"/>'
+      + '<g transform="translate(2,2) scale(2)" fill="none" stroke="#dceefb" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">'
+      + ICONS[ic] + '</g></g>';
+  }).join("");
+  return '<svg class="bg" viewBox="0 0 640 420" preserveAspectRatio="none" aria-hidden="true">'
+  + '<defs><pattern id="gridi" width="32" height="32" patternUnits="userSpaceOnUse">'
+  + '<path d="M32 0H0V32" fill="none" stroke="#1d4568" stroke-width="1"/></pattern></defs>'
+  + '<rect width="640" height="420" fill="url(#gridi)"/>'
+  + '<rect x="0" y="0" width="640" height="118" fill="rgba(255,255,255,.045)"/>'
+  + '<line x1="0" y1="118" x2="640" y2="118" stroke="#3f6d96" stroke-width="1.6"/>'
+  + cells
+  /* mini plan in drawing area */
+  + '<g stroke="#7fa8c9" stroke-width="2.4" fill="none" opacity=".85">'
+  + '<rect x="170" y="170" width="300" height="190"/><rect x="182" y="182" width="276" height="166" stroke-width="1.3"/>'
+  + '<path d="M320 182 V348 M182 268 H290 M350 268 H458"/></g>'
+  + '<g stroke="#ffb066" stroke-width="2.2" fill="none"><line x1="230" y1="360" x2="230" y2="300"/>'
+  + '<path d="M230 300 A60 60 0 0 1 290 360" stroke-dasharray="5 4"/></g>'
+  /* crosshair */
+  + '<g stroke="#00b2a9" stroke-width="1.4"><line x1="520" y1="210" x2="520" y2="310"/><line x1="470" y1="260" x2="570" y2="260"/>'
+  + '<rect x="512" y="252" width="16" height="16" fill="none"/></g>'
+  + '<rect x="0" y="384" width="640" height="36" fill="rgba(0,0,0,.4)"/>'
+  + '<text x="16" y="407" fill="#00b2a9" font-size="15" font-family="monospace">Command:</text>'
+  + '</svg>';
+}
+function hotspotSVG(){
+  return '<svg class="bg" viewBox="0 0 640 420" preserveAspectRatio="none" aria-hidden="true">'
+  + '<defs><pattern id="gridh" width="32" height="32" patternUnits="userSpaceOnUse">'
+  + '<path d="M32 0H0V32" fill="none" stroke="#1d4568" stroke-width="1"/></pattern></defs>'
+  + '<rect width="640" height="420" fill="url(#gridh)"/>'
+  + '<rect x="0" y="0" width="640" height="150" fill="rgba(255,255,255,.045)"/>'
+  + '<line x1="0" y1="150" x2="640" y2="150" stroke="#3f6d96" stroke-width="1.6"/>'
+  + '<text x="620" y="34" fill="#5d84a5" font-size="15" text-anchor="end">شريط الأدوات</text>'
+  + '<g stroke="#7fa8c9" stroke-width="2.4" fill="none" opacity=".8">'
+  + '<rect x="120" y="205" width="400" height="150"/><path d="M320 205 V355 M120 282 H270 M370 282 H520"/></g>'
+  + '<rect x="0" y="384" width="640" height="36" fill="rgba(0,0,0,.4)"/>'
+  + '<text x="16" y="407" fill="#00b2a9" font-size="15" font-family="monospace">Command:</text>'
+  + '</svg>';
+}
+
+/* ================= start screen ================= */
+var TYPE_CARDS = [
+  ["☑️","صح أم خطأ","عبارة تحكم عليها بالصحة أو الخطأ"],
+  ["🔘","اختيار من متعدد","أربعة اختيارات، واحد منها صحيح"],
+  ["⌨️","أكمل الاختصار","اختصار الأمر من أربعة بدائل"],
+  ["🖼️","لصق على الصورة","اسحب اسم الأداة لمكانها في الواجهة أو المسقط"],
+  ["🧲","سحب وإفلات","صنّف الأوامر بسحبها لمجموعاتها"],
+  ["🔢","ترتيب الخطوات","رتّب خطوات تنفيذ الأمر بالسحب"],
+  ["🎯","انقر الأداة","حدّد الأداة الصحيحة من أيقونتها"],
+  ["🔗","توصيل ومطابقة","وصّل كل أمر بوظيفته"]
+];
+function renderStart(){
+  $("#types-grid").innerHTML = TYPE_CARDS.map(function(t){
+    return '<div class="type-card"><div class="t-ico">'+t[0]+'</div><b>'+t[1]+'</b><span>'+t[2]+'</span></div>';
+  }).join("");
+  $("#levels").innerHTML = Object.keys(LEVELS).map(function(key){
+    var L = LEVELS[key];
+    var bars = [1,2,3].map(function(n){ return '<i class="'+(n<=L.bars?"on":"")+'"></i>'; }).join("");
+    return '<button type="button" class="level" data-level="'+key+'" aria-pressed="'+(state.level===key)+'">'
+      + '<span class="lv-name">'+L.name+'<span class="bars">'+bars+'</span></span>'
+      + '<span class="lv-desc">'+L.desc+'</span>'
+      + '<span class="lv-meta">'+BANK[key].length+' سؤالًا • '+L.minutes+' دقائق</span></button>';
+  }).join("");
+  $$("#levels .level").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.level = btn.getAttribute("data-level");
+      $$("#levels .level").forEach(function(b){ b.setAttribute("aria-pressed", String(b===btn)); });
+    });
+  });
+  /* hero CAD preview */
+  var heroTools = ["line","circle","rect","arc","trim","offset","hatch","dim","layers"];
+  $("#hero-ribbon").innerHTML = heroTools.map(function(t,i){
+    return '<span class="tool'+(i===4?" hot":"")+'">'+icon(t,22)+'</span>';
+  }).join("");
+  $("#hero-stage").innerHTML = planSVG(true);
+  var cmds = ["LINE","CIRCLE","TRIM","OFFSET","HATCH","DIMLINEAR"];
+  var ci = 0;
+  setInterval(function(){
+    var el = $("#hero-cmd"); if(!el || $("#screen-start").classList.contains("hidden")) return;
+    ci = (ci+1) % cmds.length; el.textContent = cmds[ci];
+  }, 2200);
+}
+
+/* ================= exam preparation ================= */
+function prepareQuestions(level){
+  return shuffle(BANK[level]).map(function(raw, idx){ /* ترتيب الأسئلة عشوائي في كل محاولة */
+    var q = JSON.parse(JSON.stringify(raw));
+    q.id = "q" + idx;
+    if (q.type==="mcq" || q.type==="shortcut"){
+      var correct = q.options[q.answer];
+      q.options = shuffle(q.options);
+      q.answer = q.options.indexOf(correct);
+    }
+    if (q.type==="label" || q.type==="bins") q.poolOrder = shuffle(q.items.map(function(i){return i.id;}));
+    if (q.type==="order"){
+      q.correctOrder = q.steps.slice();
+      var s = shuffle(q.steps);
+      if (s.join("|")===q.correctOrder.join("|")) s = s.slice(1).concat(s[0]);
+      q.shuffledSteps = s;
+    }
+    if (q.type==="match"){
+      var rights = shuffle(q.pairs.map(function(p){return p.id;}));
+      if (rights.join()===q.pairs.map(function(p){return p.id;}).join()) rights.reverse();
+      q.rightOrder = rights;
+    }
+    return q;
+  });
+}
+function blankAnswer(q){
+  switch(q.type){
+    case "label": return {placed:{}};            /* slotId -> itemId */
+    case "bins":  return {placed:{}};            /* itemId -> binId */
+    case "order": return {order:q.shuffledSteps.slice(), touched:false};
+    case "match": return {pairs:{}};             /* leftId -> rightId */
+    default:      return {value:null};
+  }
+}
+function isAnswered(q, a){
+  if (!a) return false;
+  switch(q.type){
+    case "label": return Object.keys(a.placed).length === q.slots.length;
+    case "bins":  return Object.keys(a.placed).length === q.items.length;
+    case "order": return a.touched;
+    case "match": return Object.keys(a.pairs).length === q.pairs.length;
+    default:      return a.value !== null && a.value !== undefined;
+  }
+}
+function answeredCount(){
+  return state.questions.filter(function(q){ return isAnswered(q, state.answers[q.id]); }).length;
+}
+</script>
+<script>
+/* ================= question rendering ================= */
+var LETTERS = ["ا","ب","ج","د"];
+var HINTS = {
+  mcq:"اختر إجابة واحدة من الاختيارات الأربعة.",
+  tf:"حدّد ما إذا كانت العبارة صحيحة أم خاطئة.",
+  shortcut:"اختر الاختصار الصحيح من البدائل الأربعة.",
+  label:"اسحب البطاقة وأفلتها على مكانها، أو انقر البطاقة ثم انقر المكان. انقر بطاقة موضوعة لإعادتها.",
+  bins:"اسحب كل أمر إلى مجموعته، أو انقر الأمر ثم انقر المجموعة. انقر أمرًا موضوعًا لإعادته.",
+  order:"اسحب الخطوة من مقبضها ⠿ لأعلى أو لأسفل، أو استخدم سهمي الترتيب.",
+  hotspot:"انظر إلى الأيقونات وانقر الأداة المطلوبة.",
+  match:"انقر أمرًا من العمود الأول ثم وظيفته من العمود الثاني. انقر أمرًا موصّلًا لفصله."
+};
+function chipHTML(item, extraClass){
+  return '<button type="button" class="chip-drag '+(extraClass||"")+'" data-drag-item="'+item.id+'">'+esc(item.label)+'</button>';
+}
+function renderQuestion(){
+  var q = state.questions[state.current];
+  var a = state.answers[q.id];
+  state.selectedChip = null; state.selectedMatch = null;
+  var html = '<div class="qmeta">'
+    + '<span class="badge type">'+TYPE_NAMES[q.type]+'</span>'
+    + '<span class="badge skill">'+esc(q.skill)+'</span>'
+    + '<span class="badge">السؤال '+(state.current+1)+' من '+state.questions.length+'</span>'
+    + (isAnswered(q,a) ? '<span class="badge" style="color:var(--good)">✔ تمت الإجابة</span>' : '')
+    + '</div>'
+    + '<p class="qtext">'+esc(q.q)+'</p>'
+    + '<p class="qhint">'+HINTS[q.type]+'</p>';
+
+  if (q.type==="mcq" || q.type==="shortcut"){
+    if (q.type==="shortcut") html += '<div class="shortcut-box">'+esc(q.prompt)+' <span class="blank">'+(a.value!==null?esc(q.options[a.value]):"؟")+'</span></div>';
+    html += '<div class="options">' + q.options.map(function(opt,i){
+      var isCmd = /^[A-Za-z0-9 +]+$/.test(opt);
+      return '<button type="button" class="opt" data-opt="'+i+'" aria-pressed="'+(a.value===i)+'">'
+        + '<span class="letter">'+LETTERS[i]+'</span><span class="'+(isCmd?"cmd":"")+'">'+esc(opt)+'</span></button>';
+    }).join("") + '</div>';
+  }
+  else if (q.type==="tf"){
+    html += '<div class="tf-grid">'
+      + '<button type="button" class="tf" data-tf="true" aria-pressed="'+(a.value===true)+'">✔ صح<small>العبارة صحيحة</small></button>'
+      + '<button type="button" class="tf" data-tf="false" aria-pressed="'+(a.value===false)+'">✘ خطأ<small>العبارة خاطئة</small></button>'
+      + '</div>';
+  }
+  else if (q.type==="label"){
+    var placedIds = Object.keys(a.placed).map(function(k){return a.placed[k];});
+    var pool = q.poolOrder.filter(function(id){ return placedIds.indexOf(id)<0; })
+      .map(function(id){ return q.items.filter(function(i){return i.id===id;})[0]; });
+    html += '<div class="pool" data-pool="1"><span class="pool-label">البطاقات — اسحبها إلى أماكنها على الصورة:</span>'
+      + (pool.length ? pool.map(function(i){return chipHTML(i);}).join("") : '<span class="empty-note" style="color:var(--muted)">تم وضع كل البطاقات ✔</span>')
+      + '</div>';
+    var bg = q.scene==="plan" ? planSVG() : interfaceSVG(q.slots.map(function(s){return s.icon;}));
+    html += '<div class="scene" role="group" aria-label="صورة للصق البطاقات عليها">' + bg
+      + q.slots.map(function(slot, i){
+          var itemId = a.placed[slot.id];
+          var item = itemId ? q.items.filter(function(x){return x.id===itemId;})[0] : null;
+          return '<button type="button" class="slot'+(item?" filled":"")+'" data-drop-slot="'+slot.id+'" '
+            + 'style="left:'+slot.x+'%;top:'+slot.y+'%" aria-label="مكان '+(i+1)+(item?": "+esc(item.label):" فارغ")+'">'
+            + '<span class="slot-num">'+(i+1)+'</span>' + (item ? esc(item.label) : "أفلت هنا") + '</button>';
+        }).join("")
+      + '</div>';
+  }
+  else if (q.type==="bins"){
+    var unplaced = q.poolOrder.filter(function(id){ return !a.placed[id]; })
+      .map(function(id){ return q.items.filter(function(i){return i.id===id;})[0]; });
+    html += '<div class="pool" data-pool="1"><span class="pool-label">الأوامر — اسحب كل أمر إلى مجموعته:</span>'
+      + (unplaced.length ? unplaced.map(function(i){return chipHTML(i);}).join("") : '<span style="color:var(--muted)">تم تصنيف كل الأوامر ✔</span>')
+      + '</div><div class="bins">'
+      + q.bins.map(function(bin){
+          var inside = q.items.filter(function(i){ return a.placed[i.id]===bin.id; });
+          return '<div class="bin" data-drop-bin="'+bin.id+'" role="button" tabindex="0" aria-label="مجموعة '+esc(bin.name)+'">'
+            + '<h4>'+esc(bin.name)+'</h4><div class="bin-items">'
+            + (inside.length ? inside.map(function(i){return chipHTML(i);}).join("") : '<span class="empty-note">أفلت الأوامر هنا</span>')
+            + '</div></div>';
+        }).join("")
+      + '</div>';
+  }
+  else if (q.type==="order"){
+    html += '<div class="order-list" id="order-list">'
+      + a.order.map(function(step, i){
+          return '<div class="order-row" data-step="'+esc(step)+'">'
+            + '<span class="num">'+(i+1)+'</span><span class="step-text">'+esc(step)+'</span>'
+            + '<span class="move-btns"><button type="button" data-move="-1" aria-label="نقل الخطوة لأعلى">▲</button>'
+            + '<button type="button" data-move="1" aria-label="نقل الخطوة لأسفل">▼</button></span>'
+            + '<span class="handle" data-handle="1" aria-hidden="true">⠿</span></div>';
+        }).join("")
+      + '</div>';
+  }
+  else if (q.type==="hotspot"){
+    html += '<div class="scene" role="group" aria-label="شريط أدوات للاختيار منه">' + hotspotSVG()
+      + q.zones.map(function(z){
+          return '<button type="button" class="zone" data-zone="'+z.id+'" aria-pressed="'+(a.value===z.id)+'" '
+            + 'style="left:'+z.x+'%;top:'+z.y+'%" aria-label="أيقونة أداة">'+icon(z.icon,32)+'</button>';
+        }).join("")
+      + '</div>';
+  }
+  else if (q.type==="match"){
+    var pairColors = ["#00857e","#e56f0e","#2563eb","#9333ea"];
+    function badgeFor(leftId){
+      var idx = q.pairs.map(function(p){return p.id;}).indexOf(leftId);
+      return '<span class="pair-badge" style="background:'+pairColors[idx%4]+'">'+(idx+1)+'</span>';
+    }
+    html += '<div class="match-grid"><div class="match-col"><h4>الأمر</h4>'
+      + q.pairs.map(function(p){
+          var paired = !!a.pairs[p.id];
+          return '<button type="button" class="match-item'+(paired?" paired":"")+'" data-match-left="'+p.id+'" aria-pressed="false">'
+            + badgeFor(p.id) + '<span class="cmd">'+esc(p.left)+'</span></button>';
+        }).join("")
+      + '</div><div class="match-col"><h4>الوظيفة</h4>'
+      + q.rightOrder.map(function(rid){
+          var pair = q.pairs.filter(function(p){return p.id===rid;})[0];
+          var owner = Object.keys(a.pairs).filter(function(k){ return a.pairs[k]===rid; })[0];
+          return '<button type="button" class="match-item'+(owner?" paired":"")+'" data-match-right="'+rid+'" aria-pressed="false">'
+            + (owner ? badgeFor(owner) : '<span class="pair-badge"></span>') + '<span>'+esc(pair.right)+'</span></button>';
+        }).join("")
+      + '</div></div>';
+  }
+
+  $("#qcard").innerHTML = html;
+  bindQuestion(q, a);
+  renderPalette();
+  $("#btn-prev").disabled = state.current===0;
+  $("#btn-next").textContent = state.current===state.questions.length-1 ? "مراجعة وتسليم ✔" : "التالي ←";
+  var pct = Math.round(answeredCount()/state.questions.length*100);
+  $("#progress-fill").style.width = pct + "%";
+  $("#progress-bar").setAttribute("aria-valuenow", pct);
+}
+function renderPalette(){
+  $("#palette-grid").innerHTML = state.questions.map(function(q,i){
+    var done = isAnswered(q, state.answers[q.id]);
+    return '<button type="button" class="pal-btn'+(done?" done":"")+(i===state.current?" current":"")+'" data-goto="'+i+'" '
+      + 'aria-label="السؤال '+(i+1)+(done?" تمت إجابته":"")+'">'+(i+1)+'</button>';
+  }).join("");
+  $("#palette-note").textContent = "أجبت عن " + answeredCount() + " من " + state.questions.length + " أسئلة. انقر رقمًا للانتقال إليه.";
+  $$("#palette-grid [data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){ state.current = +b.getAttribute("data-goto"); renderQuestion(); window.scrollTo({top:0,behavior:"smooth"}); });
+  });
+}
+</script>
+<script>
+/* ================= interactions ================= */
+function refresh(){ renderQuestion(); }
+function bindQuestion(q, a){
+  var card = $("#qcard");
+  /* options / true-false / hotspot */
+  $$("[data-opt]", card).forEach(function(b){
+    b.addEventListener("click", function(){ a.value = +b.getAttribute("data-opt"); refresh(); });
+  });
+  $$("[data-tf]", card).forEach(function(b){
+    b.addEventListener("click", function(){ a.value = b.getAttribute("data-tf")==="true"; refresh(); });
+  });
+  $$("[data-zone]", card).forEach(function(b){
+    b.addEventListener("click", function(){ a.value = b.getAttribute("data-zone"); refresh(); });
+  });
+
+  /* drag & drop (label + bins): pointer drag with tap-to-place fallback */
+  if (q.type==="label" || q.type==="bins"){
+    var dropSelector = q.type==="label" ? "[data-drop-slot]" : "[data-drop-bin]";
+    function place(itemId, targetEl){
+      if (q.type==="label"){
+        var slotId = targetEl.getAttribute("data-drop-slot");
+        Object.keys(a.placed).forEach(function(k){ if (a.placed[k]===itemId) delete a.placed[k]; });
+        a.placed[slotId] = itemId;               /* replaces any previous card in the slot */
+      } else {
+        a.placed[itemId] = targetEl.getAttribute("data-drop-bin");
+      }
+      refresh();
+    }
+    function unplace(itemId){
+      if (q.type==="label"){
+        Object.keys(a.placed).forEach(function(k){ if (a.placed[k]===itemId) delete a.placed[k]; });
+      } else delete a.placed[itemId];
+      refresh();
+    }
+    function isPlaced(itemId){
+      if (q.type==="bins") return !!a.placed[itemId];
+      return Object.keys(a.placed).some(function(k){ return a.placed[k]===itemId; });
+    }
+    $$("[data-drag-item]", card).forEach(function(chip){
+      var itemId = chip.getAttribute("data-drag-item");
+      var startX=0, startY=0, dragging=false, ghost=null, suppressClick=false;
+      chip.addEventListener("pointerdown", function(ev){
+        startX=ev.clientX; startY=ev.clientY; dragging=false;
+        chip.setPointerCapture(ev.pointerId);
+      });
+      chip.addEventListener("pointermove", function(ev){
+        if (!ev.buttons && ev.pointerType==="mouse") return;
+        var dx=ev.clientX-startX, dy=ev.clientY-startY;
+        if (!dragging && Math.hypot(dx,dy) > 8){
+          dragging=true; suppressClick=true;
+          ghost = chip.cloneNode(true);
+          ghost.className += " drag-ghost";
+          document.body.appendChild(ghost);
+        }
+        if (dragging && ghost){
+          ghost.style.left = ev.clientX+"px"; ghost.style.top = ev.clientY+"px";
+          $$(".drop-hover", card).forEach(function(el){ el.classList.remove("drop-hover"); });
+          var under = document.elementFromPoint(ev.clientX, ev.clientY);
+          var target = under && under.closest ? under.closest(dropSelector) : null;
+          if (target) target.classList.add("drop-hover");
+        }
+      });
+      chip.addEventListener("pointerup", function(ev){
+        if (ghost){ ghost.remove(); ghost=null; }
+        $$(".drop-hover", card).forEach(function(el){ el.classList.remove("drop-hover"); });
+        if (dragging){
+          var under = document.elementFromPoint(ev.clientX, ev.clientY);
+          var target = under && under.closest ? under.closest(dropSelector) : null;
+          var pool = under && under.closest ? under.closest("[data-pool]") : null;
+          dragging=false;
+          if (target) place(itemId, target);
+          else if (pool && isPlaced(itemId)) unplace(itemId);
+          setTimeout(function(){ suppressClick=false; }, 60);
+        }
+      });
+      chip.addEventListener("pointercancel", function(){
+        if (ghost){ ghost.remove(); ghost=null; } dragging=false;
+      });
+      chip.addEventListener("click", function(){
+        if (suppressClick) return;
+        if (isPlaced(itemId) && state.selectedChip!==itemId){ unplace(itemId); return; }
+        state.selectedChip = state.selectedChip===itemId ? null : itemId;
+        $$("[data-drag-item]", card).forEach(function(c){
+          c.classList.toggle("selected", c.getAttribute("data-drag-item")===state.selectedChip);
+        });
+        if (state.selectedChip) toast("اختر الآن المكان الذي تريد وضع البطاقة فيه");
+      });
+    });
+    $$(dropSelector, card).forEach(function(target){
+      target.addEventListener("click", function(ev){
+        if (ev.target.closest && ev.target.closest("[data-drag-item]")) return; /* chip handles itself */
+        if (state.selectedChip){ place(state.selectedChip, target); return; }
+        if (q.type==="label"){
+          var slotId = target.getAttribute("data-drop-slot");
+          if (a.placed[slotId]){ delete a.placed[slotId]; refresh(); }
+        }
+      });
+      target.addEventListener("keydown", function(ev){
+        if ((ev.key==="Enter"||ev.key===" ") && state.selectedChip){ ev.preventDefault(); place(state.selectedChip, target); }
+      });
+    });
+  }
+
+  /* ordering: up/down buttons + vertical drag by handle */
+  if (q.type==="order"){
+    $$(".order-row", card).forEach(function(row, idx){
+      $$("[data-move]", row).forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var j = idx + (+btn.getAttribute("data-move"));
+          if (j<0 || j>=a.order.length) return;
+          var t=a.order[idx]; a.order[idx]=a.order[j]; a.order[j]=t;
+          a.touched=true; refresh();
+        });
+      });
+      var handle = $("[data-handle]", row);
+      handle.addEventListener("pointerdown", function(ev){
+        ev.preventDefault();
+        handle.setPointerCapture(ev.pointerId);
+        var list = $("#order-list"), startY = ev.clientY;
+        row.classList.add("dragging");
+        function onMove(e2){
+          var rows = $$(".order-row", list);
+          var cur = rows.indexOf(row);
+          var h = row.offsetHeight + 9;
+          if (e2.clientY - startY > h/2 && cur < rows.length-1){
+            list.insertBefore(rows[cur+1], row); startY += h; renumber(list);
+          } else if (startY - e2.clientY > h/2 && cur > 0){
+            list.insertBefore(row, rows[cur-1]); startY -= h; renumber(list);
+          }
+        }
+        function onUp(){
+          handle.removeEventListener("pointermove", onMove);
+          handle.removeEventListener("pointerup", onUp);
+          handle.removeEventListener("pointercancel", onUp);
+          row.classList.remove("dragging");
+          a.order = $$(".order-row", list).map(function(r){ return r.getAttribute("data-step"); });
+          a.touched = true; refresh();
+        }
+        function renumber(list){
+          $$(".order-row .num", list).forEach(function(n,i){ n.textContent = i+1; });
+        }
+        handle.addEventListener("pointermove", onMove);
+        handle.addEventListener("pointerup", onUp);
+        handle.addEventListener("pointercancel", onUp);
+      });
+    });
+  }
+
+  /* matching: tap left, then tap right */
+  if (q.type==="match"){
+    $$("[data-match-left]", card).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-match-left");
+        if (a.pairs[id] && state.selectedMatch!==id){ delete a.pairs[id]; refresh(); return; }
+        state.selectedMatch = state.selectedMatch===id ? null : id;
+        $$("[data-match-left]", card).forEach(function(b){
+          var on = b.getAttribute("data-match-left")===state.selectedMatch;
+          b.classList.toggle("selected", on); b.setAttribute("aria-pressed", String(on));
+        });
+        if (state.selectedMatch) toast("اختر الآن الوظيفة المناسبة من العمود الثاني");
+      });
+    });
+    $$("[data-match-right]", card).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var rid = btn.getAttribute("data-match-right");
+        if (!state.selectedMatch){ toast("اختر أمرًا من العمود الأول أولًا"); return; }
+        Object.keys(a.pairs).forEach(function(k){ if (a.pairs[k]===rid) delete a.pairs[k]; });
+        a.pairs[state.selectedMatch] = rid;
+        refresh();
+      });
+    });
+  }
+}
+</script>
+<script>
+/* ================= scoring ================= */
+function scoreQuestion(q, a){
+  var r = {score:0, mine:"لم تُجب", right:"", details:[]};
+  if (q.type==="mcq" || q.type==="shortcut"){
+    r.right = q.options[q.answer];
+    if (a.value!==null && a.value!==undefined){
+      r.mine = q.options[a.value];
+      r.score = a.value===q.answer ? 1 : 0;
+    }
+  }
+  else if (q.type==="tf"){
+    r.right = q.answer ? "صح" : "خطأ";
+    if (a.value!==null && a.value!==undefined){
+      r.mine = a.value ? "صح" : "خطأ";
+      r.score = a.value===q.answer ? 1 : 0;
+    }
+  }
+  else if (q.type==="hotspot"){
+    var tz = q.zones.filter(function(z){return z.id===q.target;})[0];
+    r.right = tz.label;
+    if (a.value){
+      var mz = q.zones.filter(function(z){return z.id===a.value;})[0];
+      r.mine = mz ? mz.label : "—";
+      r.score = a.value===q.target ? 1 : 0;
+    }
+  }
+  else if (q.type==="label"){
+    var ok=0;
+    q.slots.forEach(function(slot,i){
+      var correctItem = q.items.filter(function(x){return x.id===slot.accept;})[0];
+      var placedId = a.placed[slot.id];
+      var placedItem = placedId ? q.items.filter(function(x){return x.id===placedId;})[0] : null;
+      var good = placedId===slot.accept;
+      if (good) ok++;
+      r.details.push({label:"المكان "+(i+1), mine:placedItem?placedItem.label:"(فارغ)", right:correctItem.label, good:good});
+    });
+    r.score = ok/q.slots.length;
+    r.mine = "وضعت "+ok+" من "+q.slots.length+" بطاقات في أماكنها الصحيحة";
+    r.right = "كل البطاقات في أماكنها الصحيحة";
+  }
+  else if (q.type==="bins"){
+    var ok2=0;
+    q.items.forEach(function(item){
+      var correctBin = q.bins.filter(function(b){return b.id===item.bin;})[0];
+      var myBin = a.placed[item.id] ? q.bins.filter(function(b){return b.id===a.placed[item.id];})[0] : null;
+      var good = a.placed[item.id]===item.bin;
+      if (good) ok2++;
+      r.details.push({label:item.label, mine:myBin?myBin.name:"(لم يُصنَّف)", right:correctBin.name, good:good});
+    });
+    r.score = ok2/q.items.length;
+    r.mine = "صنّفت "+ok2+" من "+q.items.length+" أوامر تصنيفًا صحيحًا";
+    r.right = "تصنيف كل الأوامر في مجموعاتها الصحيحة";
+  }
+  else if (q.type==="order"){
+    var ok3=0;
+    q.correctOrder.forEach(function(step,i){
+      var good = a.order[i]===step;
+      if (good) ok3++;
+      r.details.push({label:"الخطوة "+(i+1), mine:a.order[i]||"(فارغ)", right:step, good:good});
+    });
+    r.score = a.touched ? ok3/q.correctOrder.length : 0;
+    r.mine = a.touched ? ok3+" من "+q.correctOrder.length+" خطوات في مواضعها الصحيحة" : "لم تُرتّب الخطوات";
+    r.right = q.correctOrder.join(" ← ثم ");
+  }
+  else if (q.type==="match"){
+    var ok4=0;
+    q.pairs.forEach(function(p){
+      var myRightId = a.pairs[p.id];
+      var myPair = myRightId ? q.pairs.filter(function(x){return x.id===myRightId;})[0] : null;
+      var good = myRightId===p.id;
+      if (good) ok4++;
+      r.details.push({label:p.left, mine:myPair?myPair.right:"(غير موصّل)", right:p.right, good:good});
+    });
+    r.score = ok4/q.pairs.length;
+    r.mine = "وصّلت "+ok4+" من "+q.pairs.length+" توصيلات صحيحة";
+    r.right = "توصيل كل أمر بوظيفته الصحيحة";
+  }
+  r.status = r.score>=0.999 ? "ok" : (r.score>0 ? "part" : "no");
+  return r;
+}
+function gradeFor(pct){
+  if (pct>=90) return {text:"ممتاز 🏆", msg:"إتقان واضح لأوامر أوتوكاد. جرّب المستوى الأعلى أو تحدَّ نفسك بمشروع رسم كامل."};
+  if (pct>=75) return {text:"جيد جدًا 👏", msg:"أساس قوي، وبعض النقاط تحتاج تثبيتًا بالممارسة العملية على الرسم."};
+  if (pct>=60) return {text:"جيد 👍", msg:"أنت على الطريق الصحيح. راجع الأسئلة الخاطئة في الأسفل وطبّق أوامرها عمليًا."};
+  if (pct>=50) return {text:"مقبول 🌱", msg:"تحتاج مراجعة مركّزة للمحاور الضعيفة ثم إعادة الاختبار."};
+  return {text:"يحتاج مراجعة 📚", msg:"لا بأس، البداية من هنا: راجع شرح كل سؤال بالأسفل، ثم أعد الاختبار بعد التدريب."};
+}
+
+/* ================= exam flow ================= */
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+    $("#"+s).classList.toggle("hidden", s!==id);
+  });
+  try{ window.scrollTo({top:0,behavior:"instant"}); }catch(e){ window.scrollTo(0,0); }
+}
+function startExam(){
+  state.name = $("#student-name").value.trim() || "طالب";
+  state.seat = $("#student-seat").value.trim();
+  state.year = $("#student-year").value.trim();
+  state.department = $("#student-department").value.trim();
+  state.group = $("#student-group").value.trim();
+  state.questions = prepareQuestions(state.level);
+  state.answers = {};
+  state.questions.forEach(function(q){ state.answers[q.id] = blankAnswer(q); });
+  state.current = 0; state.finished = false; state.results = null;
+  state.secondsTotal = LEVELS[state.level].minutes * 60;
+  state.secondsLeft = state.secondsTotal;
+  state.startedAt = Date.now();
+  $("#quiz-name").textContent = state.name + (state.group ? " — " + state.group : "");
+  $("#quiz-level").textContent = "اختبار أوتوكاد 2021 • مستوى " + LEVELS[state.level].name
+    + (state.seat ? " • رقم الجلوس: " + state.seat : "")
+    + (state.year ? " • الفرقة: " + state.year : "")
+    + (state.department ? " • القسم: " + state.department : "");
+  show("screen-quiz");
+  renderQuestion();
+  updateTimer();
+  clearInterval(state.timerId);
+  state.timerId = setInterval(function(){
+    state.secondsLeft--;
+    updateTimer();
+    if (state.secondsLeft<=0){
+      clearInterval(state.timerId);
+      toast("انتهى الوقت! تم تسليم الاختبار تلقائيًا");
+      finishExam();
+    }
+  }, 1000);
+}
+function updateTimer(){
+  $("#timer-val").textContent = fmtTime(state.secondsLeft);
+  $("#timer").classList.toggle("low", state.secondsLeft<=60);
+}
+function confirmSubmit(){
+  var unanswered = state.questions.length - answeredCount();
+  if (unanswered===0){ finishExam(); return; }
+  var root = $("#modal-root");
+  root.innerHTML = '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">'
+    + '<h3 id="modal-title">لسه فيه أسئلة بدون إجابة</h3>'
+    + '<p>تبقّى <b>'+unanswered+'</b> '+(unanswered===1?"سؤال":"أسئلة")+' لم تُجب عنه بالكامل. تقدر ترجع تكمل الحل، أو تسلّم الآن وتظهر نتيجتك فورًا.</p>'
+    + '<div class="row"><button class="btn btn-ghost" id="modal-back">أكمل الحل</button>'
+    + '<button class="btn btn-primary" id="modal-submit" style="width:auto">تسليم رغم ذلك</button></div></div></div>';
+  $("#modal-back").addEventListener("click", function(){ root.innerHTML=""; });
+  $("#modal-submit").addEventListener("click", function(){ root.innerHTML=""; finishExam(); });
+  $(".modal-back").addEventListener("click", function(ev){ if (ev.target===this) root.innerHTML=""; });
+}
+function finishExam(){
+  if (state.finished) return;
+  state.finished = true;
+  clearInterval(state.timerId);
+  var usedSec = Math.max(0, state.secondsTotal - state.secondsLeft);
+  var rows = state.questions.map(function(q){
+    return {q:q, r:scoreQuestion(q, state.answers[q.id])};
+  });
+  var total = rows.reduce(function(s,x){ return s+x.r.score; }, 0);
+  var pct = Math.round(total/state.questions.length*100);
+  state.results = {rows:rows, total:total, pct:pct, usedSec:usedSec, date:new Date()};
+  renderResult();
+  show("screen-result");
+}
+function renderResult(){
+  var res = state.results, grade = gradeFor(res.pct);
+  var okCount = res.rows.filter(function(x){return x.r.status==="ok";}).length;
+  var partCount = res.rows.filter(function(x){return x.r.status==="part";}).length;
+  var noCount = res.rows.filter(function(x){return x.r.status==="no";}).length;
+
+  $("#score-pct").textContent = res.pct + "%";
+  $("#score-points").textContent = (Math.round(res.total*10)/10) + " من " + state.questions.length + " نقاط";
+  var ring = $("#ring-fg");
+  ring.style.stroke = res.pct>=60 ? "var(--teal-bright)" : "var(--orange-bright)";
+  ring.style.transition = "stroke-dashoffset 1s ease";
+  requestAnimationFrame(function(){ ring.style.strokeDashoffset = String(452.4*(1-res.pct/100)); });
+
+  $("#grade-text").textContent = grade.text + " — " + state.name;
+  $("#result-meta").innerHTML =
+    "المستوى: <b>"+LEVELS[state.level].name+"</b>"
+    + (state.seat ? " • رقم الجلوس: <b>"+esc(state.seat)+"</b>" : "")
+    + (state.year ? " • الفرقة: <b>"+esc(state.year)+"</b>" : "")
+    + (state.department ? " • القسم: <b>"+esc(state.department)+"</b>" : "")
+    + (state.group ? " • المجموعة: <b>"+esc(state.group)+"</b>" : "")
+    + "<br>الوقت المستغرق: <b>"+fmtTime(res.usedSec)+"</b> من "+fmtTime(state.secondsTotal)
+    + " • تاريخ الاختبار: <b>"+res.date.toLocaleDateString("ar-EG")+"</b>";
+
+  /* weakest skill advice */
+  var skills = {};
+  res.rows.forEach(function(x){
+    if (!skills[x.q.skill]) skills[x.q.skill] = {sum:0, n:0};
+    skills[x.q.skill].sum += x.r.score; skills[x.q.skill].n++;
+  });
+  var skillList = Object.keys(skills).map(function(k){
+    return {name:k, pct:Math.round(skills[k].sum/skills[k].n*100)};
+  }).sort(function(a,b){ return b.pct-a.pct; });
+  var weakest = skillList[skillList.length-1];
+  $("#advice").innerHTML = esc(grade.msg)
+    + (weakest && weakest.pct<100
+        ? "<br>أضعف محور عندك: <b>"+esc(weakest.name)+"</b> ("+weakest.pct+"٪) — ركّز عليه في التدريب القادم."
+        : "<br>أجبت عن كل المحاور بإتقان كامل.");
+
+  $("#stats-grid").innerHTML =
+    '<div class="stat"><b style="color:var(--good)">'+okCount+'</b><span>إجابة كاملة صحيحة</span></div>'
+    + '<div class="stat"><b style="color:var(--part)">'+partCount+'</b><span>إجابة جزئية</span></div>'
+    + '<div class="stat"><b style="color:var(--bad)">'+noCount+'</b><span>إجابة خاطئة / فارغة</span></div>'
+    + '<div class="stat"><b>'+LEVELS[state.level].name+'</b><span>مستوى الاختبار</span></div>';
+
+  $("#skill-rows").innerHTML = skillList.map(function(s){
+    return '<div class="skill-row"><span class="s-name">'+esc(s.name)+'</span>'
+      + '<span class="s-track"><i style="width:'+s.pct+'%"></i></span>'
+      + '<span class="s-pct">'+s.pct+'%</span></div>';
+  }).join("");
+
+  renderReview("all");
+  $$(".filter-btns button").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-filter")==="all"));
+  });
+}
+function renderReview(filter){
+  var rows = state.results.rows.filter(function(x){
+    if (filter==="wrong") return x.r.status!=="ok";
+    if (filter==="right") return x.r.status==="ok";
+    return true;
+  });
+  if (!rows.length){
+    $("#review-list").innerHTML = '<div class="rev-card" style="text-align:center;color:var(--muted)">لا توجد أسئلة في هذا التصنيف.</div>';
+    return;
+  }
+  $("#review-list").innerHTML = rows.map(function(x){
+    var idx = state.questions.indexOf(x.q);
+    var statusTxt = x.r.status==="ok" ? "✔ صحيحة" : (x.r.status==="part" ? "◐ جزئية" : "✘ خاطئة");
+    var details = x.r.details.length
+      ? '<div class="rev-lines" style="margin-top:9px">' + x.r.details.map(function(d){
+          return '<div>'+(d.good?"✔":"✘")+' <span class="lbl">'+esc(d.label)+':</span> إجابتك «'+esc(d.mine)+'»'
+            + (d.good ? "" : ' — الصحيحة «<span class="right">'+esc(d.right)+'</span>»') + '</div>';
+        }).join("") + '</div>'
+      : "";
+    return '<article class="rev-card"><div class="rev-top">'
+      + '<span class="status '+x.r.status+'">'+statusTxt+'</span>'
+      + '<span class="badge type">'+TYPE_NAMES[x.q.type]+'</span>'
+      + '<span class="badge skill">'+esc(x.q.skill)+'</span>'
+      + '<span class="badge">السؤال '+(idx+1)+'</span>'
+      + '<span class="badge">'+(Math.round(x.r.score*100)/100)+' / 1 نقطة</span></div>'
+      + '<p class="rev-q">'+esc(x.q.q)+'</p>'
+      + '<div class="rev-lines">'
+      + '<div><span class="lbl">إجابتك:</span> <span class="mine'+(x.r.status==="ok"?" ok":"")+'">'+esc(x.r.mine)+'</span></div>'
+      + (x.r.status!=="ok" ? '<div><span class="lbl">الإجابة الصحيحة:</span> <span class="right">'+esc(x.r.right)+'</span></div>' : '')
+      + '</div>' + details
+      + '<div class="explain"><b>الشرح:</b> '+esc(x.q.explain)+'</div></article>';
+  }).join("");
+}
+function resultSummaryText(){
+  var res = state.results;
+  var lines = [
+    "نتيجة اختبار أوتوكاد 2021",
+    "الطالب: " + state.name + (state.group ? " — " + state.group : ""),
+    "رقم الجلوس: " + (state.seat || "غير مُدخل"),
+    "الفرقة: " + (state.year || "غير مُدخلة"),
+    "القسم: " + (state.department || "غير مُدخل"),
+    "المستوى: " + LEVELS[state.level].name,
+    "الدرجة: " + res.pct + "% (" + (Math.round(res.total*10)/10) + " من " + state.questions.length + ")",
+    "التقدير: " + gradeFor(res.pct).text,
+    "الوقت المستغرق: " + fmtTime(res.usedSec),
+    "التاريخ: " + res.date.toLocaleString("ar-EG"),
+    "",
+    "تفاصيل الإجابات:"
+  ];
+  res.rows.forEach(function(x,i){
+    lines.push((i+1) + ". [" + TYPE_NAMES[x.q.type] + "] " + x.q.q);
+    lines.push("   إجابة الطالب: " + x.r.mine + " | الصحيحة: " + x.r.right + " | النقاط: " + (Math.round(x.r.score*100)/100));
+  });
+  return lines.join("\n");
+}
+
+/* ================= init ================= */
+renderStart();
+$("#btn-start").addEventListener("click", startExam);
+$("#student-name").addEventListener("keydown", function(ev){ if (ev.key==="Enter") startExam(); });
+$("#student-seat").addEventListener("keydown", function(ev){ if (ev.key==="Enter") startExam(); });
+$("#student-year").addEventListener("keydown", function(ev){ if (ev.key==="Enter") startExam(); });
+$("#student-department").addEventListener("keydown", function(ev){ if (ev.key==="Enter") startExam(); });
+$("#btn-prev").addEventListener("click", function(){
+  if (state.current>0){ state.current--; renderQuestion(); window.scrollTo({top:0,behavior:"smooth"}); }
+});
+$("#btn-next").addEventListener("click", function(){
+  if (state.current < state.questions.length-1){
+    state.current++; renderQuestion(); window.scrollTo({top:0,behavior:"smooth"});
+  } else confirmSubmit();
+});
+$("#btn-submit").addEventListener("click", confirmSubmit);
+$("#btn-retry").addEventListener("click", startExam);
+$("#btn-change-level").addEventListener("click", function(){ show("screen-start"); });
+$$(".filter-btns button").forEach(function(b){
+  b.addEventListener("click", function(){
+    $$(".filter-btns button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+    renderReview(b.getAttribute("data-filter"));
+  });
+});
+$("#btn-download").addEventListener("click", function(){
+  var blob = new Blob(["\ufeff"+resultSummaryText()], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "نتيجة-أوتوكاد-2021-" + state.name.replace(/\s+/g,"-")
+    + (state.seat ? "-" + state.seat.replace(/[\\\/:*?"<>|\s]+/g,"-") : "") + ".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("تم تحميل ملف النتيجة");
+});
+$("#btn-copy").addEventListener("click", function(){
+  var text = resultSummaryText();
+  function done(){ toast("تم نسخ ملخص النتيجة"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){ toast("تعذّر النسخ التلقائي"); }
+    ta.remove();
+  }
+});
+</script>
+</body>
+</html>
