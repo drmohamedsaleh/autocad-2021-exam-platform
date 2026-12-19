@@ -302,7 +302,7 @@ input[type=text]:focus{border-color:var(--teal-bright); outline:none; box-shadow
           <span class="chip">مراجعة <b>بالشرح</b></span>
         </div>
 
-        <div class="advice" style="margin:0 0 20px"><b>مرجع الدورة:</b> الأسئلة مستندة إلى محاور مرجع الدورة المرفق (أساسيات AutoCAD 2020 القابلة للتطبيق على دورة 2021): واجهة البرنامج وشريط Ribbon، إنشاء الملفات وحفظها، أدوات الرسم والتعديل، الالتقاط Snap وObject Snap، الطبقات، النصوص، الأبعاد، البلوكات، الجداول، والطباعة وتصدير PDF — بصياغة تدريبية خاصة بالمنصة.</div>
+        <div class="advice" style="margin:0 0 20px"><b>مصدر الأسئلة:</b> بنك الأسئلة محدّث من نماذج إجابة امتحانات تطبيقات الحاسب وتطبيقات الكمبيوتر في العمارة المرفقة (أعمال سنة ونهاية فصل، 2023–2026)، بعد إزالة التكرار بين الملفات وتوزيع الأسئلة على المستويات الثلاثة وتحويل أسئلة الأيقونات والإكمال إلى صيغ تفاعلية دون تغيير مضمونها أو إجاباتها.</div>
         <label class="fld" for="student-name">اسم الطالب</label>
         <input type="text" id="student-name" placeholder="اكتب اسمك هنا…" autocomplete="name" maxlength="60">
         <div style="height:16px"></div>
@@ -456,9 +456,9 @@ function icon(name, size){
           bins (drag & drop classify) | order (drag steps) | hotspot (click tool)
           match (command <-> function)                                        */
 var LEVELS = {
-  easy:  {name:"سهل",   desc:"أساسيات الواجهة وأوامر الرسم الأولى والاختصارات الشائعة.", minutes:10, bars:1},
-  medium:{name:"متوسط", desc:"أوامر التعديل والأبعاد والطبقات وقراءة المسقط المعماري.", minutes:12, bars:2},
-  hard:  {name:"صعب",   desc:"البلوكات والجداول وأنماط الأبعاد والقوالب والإخراج للطباعة.", minutes:15, bars:3}
+  easy:  {name:"سهل",   desc:"أساسيات القوائم وأوامر الرسم والتعديل الأولى من أسئلة الامتحانات.", minutes:10, bars:1},
+  medium:{name:"متوسط", desc:"أوامر التعديل والأبعاد والطبقات والتهشير والطباعة من أسئلة الامتحانات.", minutes:12, bars:2},
+  hard:  {name:"صعب",   desc:"الاستعلام والخصائص وأنماط الأبعاد والطبقات المتقدمة والإخراج للطباعة.", minutes:15, bars:3}
 };
 var TYPE_NAMES = {
   mcq:"اختيار من متعدد", tf:"صح أم خطأ", shortcut:"أكمل الاختصار",
@@ -467,258 +467,1556 @@ var TYPE_NAMES = {
 };
 
 var BANK = {
-easy: [
- {type:"mcq", skill:"أوامر الرسم", q:"أي أمر يُستخدم لرسم خط مستقيم بين نقطتين؟",
-  options:["LINE","CIRCLE","TRIM","HATCH"], answer:0,
-  explain:"أمر LINE يرسم قطاعات مستقيمة متصلة، واختصاره حرف L."},
- {type:"tf", skill:"الاختصارات", q:"اختصار أمر LINE في أوتوكاد هو الحرف L.",
-  answer:true, explain:"صحيح، كتابة L ثم Enter تشغّل أمر LINE مباشرة."},
- {type:"shortcut", skill:"الاختصارات", q:"أكمل اختصار أمر رسم الدائرة CIRCLE:", prompt:"Command: CIRCLE  →  shortcut =",
-  options:["C","CR","CI","CL"], answer:0,
-  explain:"اختصار CIRCLE هو حرف C فقط."},
- {type:"label", skill:"الواجهة والأدوات", scene:"interface",
-  q:"اسحب اسم كل أداة وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
-  items:[{id:"line",label:"LINE — خط"},{id:"circle",label:"CIRCLE — دائرة"},{id:"rect",label:"RECTANGLE — مستطيل"},{id:"trim",label:"TRIM — قص"}],
-  slots:[{id:"s1",accept:"line",icon:"line",x:14,y:20},{id:"s2",accept:"circle",icon:"circle",x:38,y:20},{id:"s3",accept:"rect",icon:"rect",x:62,y:20},{id:"s4",accept:"trim",icon:"trim",x:86,y:20}],
-  explain:"من اليمين لليسار في الشريط: الخط، ثم الدائرة، ثم المستطيل، ثم مقص القص TRIM."},
- {type:"mcq", skill:"إعدادات الرسم", q:"ماذا يفعل مفتاح F8 في أوتوكاد؟",
-  options:["يشغّل وضع Ortho لتقييد الحركة أفقيًا ورأسيًا","يشغّل الشبكة Grid","يفتح نافذة الطبقات","يحفظ الملف تلقائيًا"], answer:0,
-  explain:"F8 يبدّل وضع Ortho، بينما F7 للشبكة Grid وF9 للالتقاط Snap."},
- {type:"bins", skill:"أوامر الرسم والتعديل", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
-  bins:[{id:"draw",name:"✏️ أوامر رسم"},{id:"edit",name:"🛠️ أوامر تعديل"}],
-  items:[{id:"i1",label:"LINE",bin:"draw"},{id:"i2",label:"CIRCLE",bin:"draw"},{id:"i3",label:"MOVE",bin:"edit"},{id:"i4",label:"COPY",bin:"edit"}],
-  explain:"LINE وCIRCLE ينشئان عناصر جديدة، أما MOVE وCOPY فيعدّلان عناصر موجودة."},
- {type:"tf", skill:"الملفات والحفظ", q:"امتداد ملف رسم أوتوكاد الأساسي هو dwt.",
-  answer:false, explain:"خطأ: الامتداد الأساسي لملف الرسم هو dwg، أما dwt فهو ملف القالب Template، وbak نسخة احتياطية تلقائية من الحفظ السابق."},
- {type:"order", skill:"أوامر الرسم", q:"رتّب خطوات رسم دائرة بمعرفة نصف قطرها (اسحب الخطوات أو استخدم الأسهم):",
-  steps:["اكتب C واضغط Enter لتشغيل أمر CIRCLE","انقر لتحديد مركز الدائرة","اكتب قيمة نصف القطر","اضغط Enter لتأكيد الرسم"],
-  explain:"يبدأ الأمر بتحديد المركز، ثم إدخال نصف القطر وتأكيده بـ Enter."},
- {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة القص TRIM في شريط الأدوات:",
-  target:"trim",
-  zones:[{id:"line",label:"أداة الخط LINE",icon:"line",x:12,y:26},{id:"circle",label:"أداة الدائرة CIRCLE",icon:"circle",x:30,y:26},
-         {id:"rect",label:"أداة المستطيل RECTANGLE",icon:"rect",x:48,y:26},{id:"trim",label:"أداة القص TRIM",icon:"trim",x:66,y:26},
-         {id:"hatch",label:"أداة التهشير HATCH",icon:"hatch",x:84,y:26},{id:"move",label:"أداة النقل MOVE",icon:"move",x:48,y:68}],
-  explain:"أيقونة TRIM على شكل مقص، ووظيفتها قص أجزاء العناصر عند حدود القطع."},
- {type:"match", skill:"أوامر الرسم والتعديل", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
-  pairs:[{id:"p1",left:"LINE",right:"رسم خط مستقيم"},{id:"p2",left:"CIRCLE",right:"رسم دائرة"},
-         {id:"p3",left:"MOVE",right:"نقل عنصر من مكانه"},{id:"p4",left:"ERASE",right:"حذف عناصر من الرسم"}],
-  explain:"هذه أربعة من أكثر الأوامر استخدامًا في بداية أي رسم."},
- {type:"mcq", skill:"واجهة البرنامج", q:"أين تجد أزرار Snap وGrid وOrtho في نافذة أوتوكاد؟",
-  options:["في شريط الحالة Status Bar أسفل النافذة","في قائمة التطبيق Application Menu","داخل نافذة الأوامر Command Window","في تبويب Layout فقط"], answer:0,
-  explain:"شريط الحالة أسفل النافذة يجمع أدوات الرسم المساعدة مثل Snap وGrid وOrtho وObject Snap."},
- {type:"tf", skill:"الالتقاط Snap", q:"خاصية Object Snap (OSNAP) تلتقط نقاطًا دقيقة مثل نهاية الخط ومركز الدائرة.",
-  answer:true, explain:"صحيح، وتفعيلها بمفتاح F3 يجعل الرسم دقيقًا عند توصيل العناصر ببعضها."},
- {type:"mcq", skill:"الملفات والحفظ", q:"لحفظ عملك الحالي بسرعة أثناء الرسم تستخدم الاختصار:",
-  options:["Ctrl+S","Ctrl+P","Ctrl+O","Ctrl+N"], answer:0,
-  explain:"Ctrl+S يحفظ الملف، وCtrl+P للطباعة، وCtrl+O لفتح ملف، وCtrl+N لبدء رسم جديد."},
- {type:"tf", skill:"الاختصارات", q:"أمر UNDO بالاختصار Ctrl+Z يتراجع عن آخر إجراء نفّذته في الرسم.",
-  answer:true, explain:"صحيح، ويمكن تكراره للتراجع خطوات متتالية إلى الوراء."},
- {type:"shortcut", skill:"الاختصارات", q:"أكمل اختصار أمر الحذف ERASE:", prompt:"Command: ERASE  →  shortcut =",
-  options:["E","ER","ES","DEL"], answer:0,
-  explain:"اختصار ERASE هو حرف E، ومفتاح Delete يحذف العناصر المحددة أيضًا."},
- {type:"label", skill:"الواجهة والأدوات", scene:"interface",
-  q:"اسحب اسم كل أداة وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
-  items:[{id:"arc",label:"ARC — قوس"},{id:"move",label:"MOVE — نقل"},{id:"copy",label:"COPY — نسخ"},{id:"erase",label:"ERASE — حذف"}],
-  slots:[{id:"s1",accept:"arc",icon:"arc",x:14,y:20},{id:"s2",accept:"move",icon:"move",x:38,y:20},{id:"s3",accept:"copy",icon:"copy",x:62,y:20},{id:"s4",accept:"erase",icon:"erase",x:86,y:20}],
-  explain:"القوس المنحني لأداة ARC، والأسهم الأربعة للنقل MOVE، والمربعان المتداخلان للنسخ COPY، والممحاة للحذف ERASE."},
- {type:"mcq", skill:"واجهة البرنامج", q:"الضغط المستمر على عجلة الفأرة مع السحب داخل منطقة الرسم يفعل:",
-  options:["إزاحة العرض PAN دون تحريك العناصر","حذف العناصر المحددة","تدوير العناصر حول مركزها","نسخ العناصر المحددة"], answer:0,
-  explain:"PAN يحرّك مجال الرؤية فقط لاستعراض أجزاء الرسم، ولا يغيّر أماكن العناصر نفسها."},
- {type:"bins", skill:"أوامر الرسم والتعديل", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
-  bins:[{id:"draw",name:"✏️ أوامر رسم"},{id:"edit",name:"🛠️ أوامر تعديل"}],
-  items:[{id:"i1",label:"ARC — قوس",bin:"draw"},{id:"i2",label:"RECTANGLE — مستطيل",bin:"draw"},{id:"i3",label:"ROTATE — تدوير",bin:"edit"},{id:"i4",label:"ERASE — حذف",bin:"edit"}],
-  explain:"ARC وRECTANGLE ينشئان عناصر جديدة، أما ROTATE وERASE فيتعاملان مع عناصر موجودة أصلًا."},
- {type:"tf", skill:"أوامر الرسم", q:"أمر LINE يغلق الشكل تلقائيًا ويتوقف بعد رسم قطعة مستقيمة واحدة.",
-  answer:false, explain:"خطأ: يستمر LINE في رسم قطاعات متصلة حتى تضغط Enter أو Esc، وخيار Close يغلق الشكل بالعودة إلى نقطة البداية."},
- {type:"order", skill:"أوامر الرسم", q:"رتّب خطوات رسم مستطيل بأمر RECTANGLE (اسحب الخطوات أو استخدم الأسهم):",
-  steps:["شغّل أمر RECTANGLE بكتابة REC ثم Enter","انقر لتحديد نقطة الركن الأول","حرّك المؤشر قطريًا نحو الركن المقابل","انقر لتحديد الركن المقابل وإنهاء المستطيل"],
-  explain:"RECTANGLE يرسم المستطيل من ركنين متقابلين قطريًا، واختصاره REC."},
- {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة النسخ COPY في شريط الأدوات:",
-  target:"copy",
-  zones:[{id:"line",label:"أداة الخط LINE",icon:"line",x:12,y:26},{id:"arc",label:"أداة القوس ARC",icon:"arc",x:30,y:26},
-         {id:"rect",label:"أداة المستطيل RECTANGLE",icon:"rect",x:48,y:26},{id:"copy",label:"أداة النسخ COPY",icon:"copy",x:66,y:26},
-         {id:"erase",label:"أداة الحذف ERASE",icon:"erase",x:84,y:26},{id:"move",label:"أداة النقل MOVE",icon:"move",x:48,y:68}],
-  explain:"أيقونة COPY على شكل مربعين متداخلين، ووظيفتها إنشاء نسخة من العنصر مع بقاء الأصل في مكانه."},
- {type:"match", skill:"أوامر الرسم والتعديل", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
-  pairs:[{id:"p1",left:"RECTANGLE",right:"رسم مستطيل بركنين متقابلين"},{id:"p2",left:"UNDO",right:"التراجع عن آخر إجراء"},
-         {id:"p3",left:"ZOOM",right:"تكبير مجال العرض أو تصغيره"},{id:"p4",left:"PAN",right:"إزاحة مجال الرؤية دون تحريك العناصر"}],
-  explain:"RECTANGLE للرسم، وUNDO للتراجع، وZOOM وPAN للتحكم في مجال الرؤية فقط."},
- {type:"mcq", skill:"واجهة البرنامج", q:"التبويب الرئيسي الذي يجمع أدوات الرسم والتعديل في شريط Ribbon هو:",
-  options:["Home — الرئيسية","Insert — إدراج","Annotate — تعليق","View — عرض"], answer:0,
-  explain:"تبويب Home يضم لوحتي Draw للرسم وModify للتعديل، بينما Annotate للنصوص والأبعاد."},
- {type:"tf", skill:"إعدادات الرسم", q:"مفتاح F7 يشغّل شبكة النقاط المرجعية Grid أو يخفيها.",
-  answer:true, explain:"صحيح، والشبكة مرجع بصري يساعد على تقدير المواضع ولا يظهر في الطباعة."}
-],
-medium: [
- {type:"mcq", skill:"أوامر التعديل", q:"ما الفرق الأساسي بين أمري MOVE وCOPY؟",
-  options:["MOVE ينقل العنصر الأصلي، وCOPY يترك الأصل وينشئ نسخة","MOVE ينسخ العنصر، وCOPY ينقله","لا يوجد فرق بينهما","COPY يعمل على النصوص فقط"], answer:0,
-  explain:"MOVE يغيّر مكان العنصر نفسه، بينما COPY يبقي الأصل في مكانه وينشئ نسخة جديدة."},
- {type:"tf", skill:"أوامر التعديل", q:"أمر OFFSET ينشئ نسخة موازية للعنصر على مسافة محددة منه.",
-  answer:true, explain:"صحيح، وهو أساسي لرسم الحوائط بسمكها والخطوط الموازية."},
- {type:"shortcut", skill:"الاختصارات", q:"أكمل اختصار أمر القص TRIM:", prompt:"Command: TRIM  →  shortcut =",
-  options:["TR","TM","TI","TC"], answer:0,
-  explain:"اختصار TRIM هو TR، أما حرف T وحده فيشغّل أمر النص MTEXT."},
- {type:"label", skill:"قراءة المسقط", scene:"plan",
-  q:"اسحب اسم كل عنصر معماري وأفلته على مكانه الصحيح في المسقط:",
-  items:[{id:"door",label:"باب"},{id:"window",label:"شباك"},{id:"wall",label:"حائط"},{id:"axis",label:"محور"}],
-  slots:[{id:"s1",accept:"window",x:50,y:12},{id:"s2",accept:"wall",x:88,y:48},{id:"s3",accept:"axis",x:12,y:48},{id:"s4",accept:"door",x:34,y:88}],
-  explain:"الشباك يظهر كخطوط متوازية داخل الحائط، والباب بقوس يوضح اتجاه الفتح، والمحور خط متقطع طويل ينتهي بدائرة."},
- {type:"mcq", skill:"أدوات الرسم", q:"أي أداة ترسم قوسًا Arc بثلاث نقاط تمر بها؟",
-  options:["ARC","ELLIPSE","SPLINE","POINT"], answer:0,
-  explain:"ARC يرسم قوسًا دائريًا، بينما ELLIPSE للقطع الناقص وSPLINE للمنحنيات الحرة."},
- {type:"bins", skill:"الأبعاد والتعديل", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
-  bins:[{id:"edit",name:"🛠️ أوامر تعديل"},{id:"dim",name:"📐 أوامر أبعاد"}],
-  items:[{id:"i1",label:"TRIM — قص",bin:"edit"},{id:"i2",label:"EXTEND — مدّ",bin:"edit"},
-         {id:"i3",label:"DIMLINEAR — بُعد خطي",bin:"dim"},{id:"i4",label:"DIMALIGNED — بُعد مائل",bin:"dim"}],
-  explain:"TRIM وEXTEND يعدّلان حدود العناصر، بينما أوامر DIM تضع الأبعاد على الرسم."},
- {type:"tf", skill:"أوامر التعديل", q:"أمر FILLET يصنع شطفة مستقيمة (قطعًا مائلًا) بين خطين متقاطعين.",
-  answer:false, explain:"خطأ: FILLET يصنع استدارة (قوسًا) بنصف قطر، أما الشطفة المستقيمة فهي بأمر CHAMFER."},
- {type:"order", skill:"أوامر التعديل", q:"رتّب خطوات تنفيذ أمر OFFSET (اسحب الخطوات أو استخدم الأسهم):",
-  steps:["شغّل أمر OFFSET بكتابة O ثم Enter","أدخل مسافة الإزاحة واضغط Enter","اختر العنصر المراد إزاحته","انقر في الجهة التي تريد ظهور النسخة فيها"],
-  explain:"في OFFSET تُدخل المسافة أولًا، ثم تختار العنصر وتحدد جهة النسخة الموازية."},
- {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة التهشير HATCH في شريط الأدوات:",
-  target:"hatch",
-  zones:[{id:"offset",label:"أداة الإزاحة OFFSET",icon:"offset",x:12,y:26},{id:"mirror",label:"أداة المرآة MIRROR",icon:"mirror",x:30,y:26},
-         {id:"array",label:"أداة المصفوفة ARRAY",icon:"array",x:48,y:26},{id:"hatch",label:"أداة التهشير HATCH",icon:"hatch",x:66,y:26},
-         {id:"fillet",label:"أداة الاستدارة FILLET",icon:"fillet",x:84,y:26},{id:"dim",label:"أداة البعد الخطي DIMLINEAR",icon:"dim",x:48,y:68}],
-  explain:"أيقونة HATCH مربع مملوء بخطوط مائلة، وتُستخدم لتهشير القطاعات والمساحات المغلقة."},
- {type:"match", skill:"أوامر التعديل", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
-  pairs:[{id:"p1",left:"OFFSET",right:"نسخة موازية بمسافة محددة"},{id:"p2",left:"ARRAY",right:"تكرار العنصر في نمط منتظم"},
-         {id:"p3",left:"ROTATE",right:"تدوير العنصر حول نقطة"},{id:"p4",left:"FILLET",right:"استدارة ركن بنصف قطر محدد"}],
-  explain:"أربعة أوامر تعديل أساسية تتحكم في نسخ العناصر وتحويلها."},
- {type:"mcq", skill:"النصوص", q:"أي أمر ينشئ فقرة نصية متعددة الأسطر داخل صندوق قابل للتحرير؟",
-  options:["MTEXT","TABLE","HATCH","DIMLINEAR"], answer:0,
-  explain:"MTEXT (اختصاره T) للنصوص متعددة الأسطر، ويتحكم في خطها وحجمها نمط النص Text Style."},
- {type:"tf", skill:"الطبقات والتنظيم", q:"الطبقات Layers تتحكم في لون العناصر ونوع خطها وإظهارها أو إخفائها.",
-  answer:true, explain:"صحيح، وتنظيم الرسم على طبقات (حوائط، أبواب، أبعاد…) أساس أي ملف احترافي."},
- {type:"mcq", skill:"أوامر التعديل", q:"أمر MIRROR يعكس العنصر حول:",
-  options:["محور انعكاس تحدّده بنقطتين","مركز الرسم دائمًا","نقطة الأصل 0,0 فقط","حافة الشاشة"], answer:0,
-  explain:"تحدّد نقطتين يمر بهما محور الانعكاس الوهمي، ثم تختار الاحتفاظ بالعنصر الأصلي أو حذفه."},
- {type:"tf", skill:"أوامر التعديل", q:"أمر SCALE يغيّر حجم العنصر بعامل قياس حول نقطة أساس، فعامل أكبر من 1 يكبّر وأصغر من 1 يصغّر.",
-  answer:true, explain:"صحيح، ونقطة الأساس هي النقطة الثابتة التي يتم التكبير أو التصغير بالنسبة إليها."},
- {type:"shortcut", skill:"الاختصارات", q:"أكمل اختصار أمر الإزاحة الموازية OFFSET:", prompt:"Command: OFFSET  →  shortcut =",
-  options:["O","OF","OS","OT"], answer:0,
-  explain:"اختصار OFFSET هو حرف O، أما OS فيفتح إعدادات الالتقاط Object Snap."},
- {type:"label", skill:"الواجهة والأدوات", scene:"interface",
-  q:"اسحب اسم كل أداة تعديل وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
-  items:[{id:"offset",label:"OFFSET — إزاحة"},{id:"mirror",label:"MIRROR — مرآة"},{id:"array",label:"ARRAY — مصفوفة"},{id:"fillet",label:"FILLET — استدارة"}],
-  slots:[{id:"s1",accept:"offset",icon:"offset",x:14,y:20},{id:"s2",accept:"mirror",icon:"mirror",x:38,y:20},{id:"s3",accept:"array",icon:"array",x:62,y:20},{id:"s4",accept:"fillet",icon:"fillet",x:86,y:20}],
-  explain:"المربعان المزاحان للإزاحة OFFSET، والمثلثان المتقابلان للمرآة MIRROR، والنقاط المنتظمة للمصفوفة ARRAY، والركن المستدير لـ FILLET."},
- {type:"mcq", skill:"أوامر التعديل", q:"لعمل شطفة مستقيمة بمسافتين محددتين على ركن تستخدم أمر:",
-  options:["CHAMFER","FILLET","TRIM","BREAK"], answer:0,
-  explain:"CHAMFER يقطع الركن بخط مائل بمسافتين، بينما FILLET يستدير الركن بقوس له نصف قطر."},
- {type:"bins", skill:"الأبعاد والتعديل", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
-  bins:[{id:"edit",name:"🛠️ أوامر تعديل"},{id:"dim",name:"📐 أوامر أبعاد"}],
-  items:[{id:"i1",label:"SCALE — تغيير الحجم",bin:"edit"},{id:"i2",label:"STRETCH — مطّ العنصر",bin:"edit"},
-         {id:"i3",label:"DIMRADIUS — بُعد نصف القطر",bin:"dim"},{id:"i4",label:"DIMDIAMETER — بُعد القطر",bin:"dim"}],
-  explain:"SCALE وSTRETCH يغيّران العناصر نفسها، بينما DIMRADIUS وDIMDIAMETER يضعان أبعادًا على الأقواس والدوائر."},
- {type:"tf", skill:"أوامر التعديل", q:"خيار Polar في أمر ARRAY يكرّر العناصر في صفوف وأعمدة منتظمة.",
-  answer:false, explain:"خطأ: خيار Polar يكرّر العناصر حول نقطة مركزية، أما الصفوف والأعمدة فهي خيار Rectangular."},
- {type:"order", skill:"أوامر التعديل", q:"رتّب خطوات تنفيذ أمر MIRROR (اسحب الخطوات أو استخدم الأسهم):",
-  steps:["شغّل أمر MIRROR بكتابة MI ثم Enter","اختر العناصر المراد عكسها واضغط Enter","حدّد النقطة الأولى لمحور الانعكاس","حدّد النقطة الثانية واختر الاحتفاظ بالأصل أو حذفه"],
-  explain:"محور الانعكاس خط وهمي يمر بالنقطتين اللتين تحدّدهما، ويظهر العنصر المعكوس على الجهة الأخرى منه."},
- {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة المصفوفة ARRAY في شريط الأدوات:",
-  target:"array",
-  zones:[{id:"offset",label:"أداة الإزاحة OFFSET",icon:"offset",x:12,y:26},{id:"mirror",label:"أداة المرآة MIRROR",icon:"mirror",x:30,y:26},
-         {id:"fillet",label:"أداة الاستدارة FILLET",icon:"fillet",x:48,y:26},{id:"array",label:"أداة المصفوفة ARRAY",icon:"array",x:66,y:26},
-         {id:"rotate",label:"أداة التدوير ROTATE",icon:"rotate",x:84,y:26},{id:"dim",label:"أداة البعد الخطي DIMLINEAR",icon:"dim",x:48,y:68}],
-  explain:"أيقونة ARRAY على شكل نقاط مرتبة في صفوف وأعمدة، وتكرّر العنصر في نمط منتظم مستطيل أو قطبي."},
- {type:"match", skill:"أوامر التعديل", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
-  pairs:[{id:"p1",left:"EXTEND",right:"مدّ عنصر حتى حدّ مقابل"},{id:"p2",left:"CHAMFER",right:"شطفة مستقيمة على ركن"},
-         {id:"p3",left:"SCALE",right:"تغيير الحجم بعامل قياس"},{id:"p4",left:"MIRROR",right:"انعكاس العنصر حول محور"}],
-  explain:"EXTEND عكس TRIM، وCHAMFER للشطفة، وSCALE للحجم، وMIRROR للانعكاس."},
- {type:"mcq", skill:"الطبقات والتنظيم", q:"قفل الطبقة Lock في مدير الطبقات يعني أن عناصرها:",
-  options:["تبقى ظاهرة لكن لا يمكن تعديلها","تختفي من الرسم تمامًا","تُحذف عند حفظ الملف","تتحول تلقائيًا إلى بلوك واحد"], answer:0,
-  explain:"القفل يحمي عناصر الطبقة من التعديل مع بقائها ظاهرة كمرجع، أما الإخفاء والتجميد فيخفيانها عن العرض."},
- {type:"tf", skill:"الأبعاد والتعديل", q:"أمر DIMANGULAR يضع بُعدًا زاويًا يقيس الزاوية بين خطين بالدرجات.",
-  answer:true, explain:"صحيح، ويُستخدم أيضًا لقياس زاوية قوس أو الزاوية بين ثلاثة نقاط."}
-],
-hard: [
- {type:"mcq", skill:"إدارة الرسم", q:"أي أمر يدمج خطوطًا متصلة الأطراف في Polyline واحد بخيار Join؟",
-  options:["PEDIT","EXPLODE","BREAK","ALIGN"], answer:0,
-  explain:"PEDIT يحرّر الـ Polyline وخيار Join فيه يضم القطاعات المتصلة في عنصر واحد، بينما EXPLODE يفكك العناصر."},
- {type:"tf", skill:"أوامر التعديل", q:"أمر STRETCH ينقل العنصر بالكامل دائمًا ولا يغيّر شكله مهما كانت طريقة اختياره.",
-  answer:false, explain:"خطأ: STRETCH يحرّك النقاط الواقعة داخل نافذة العبور Crossing Window ويُبقي النقاط خارجها ثابتة، فيطيل العنصر أو يقصّره بدل نقله بالكامل."},
- {type:"shortcut", skill:"البلوكات", q:"أكمل اختصار أمر Write Block لحفظ بلوك كملف مستقل:", prompt:"Command: WBLOCK  →  shortcut =",
-  options:["W","WB","BK","BL"], answer:0,
-  explain:"اختصار WBLOCK هو W، ويحفظ البلوك أو العناصر المختارة في ملف dwg مستقل لاستخدامه في رسومات أخرى."},
- {type:"label", skill:"الواجهة والأدوات", scene:"interface",
-  q:"اسحب اسم كل أداة متقدمة وأفلته على أيقونتها الصحيحة:",
-  items:[{id:"block",label:"INSERT BLOCK — إدراج بلوك"},{id:"layers",label:"LAYER PROPERTIES — خصائص الطبقات"},
-         {id:"dim",label:"DIMLINEAR — بُعد خطي"},{id:"hatch",label:"HATCH — تهشير"}],
-  slots:[{id:"s1",accept:"block",icon:"block",x:14,y:20},{id:"s2",accept:"layers",icon:"layers",x:38,y:20},
-         {id:"s3",accept:"dim",icon:"dim",x:62,y:20},{id:"s4",accept:"hatch",icon:"hatch",x:86,y:20}],
-  explain:"المكعب للبلوكات، والطبقات المتراكبة لخصائص الطبقات، وسهم البُعد للأبعاد الخطية، والمربع المخطط للتهشير."},
- {type:"mcq", skill:"الأبعاد", q:"لضبط شكل أسهم الأبعاد وارتفاع نص البُعد ومسافات خطوط الامتداد، تعدّل:",
-  options:["نمط البُعد Dimension Style بأمر DIMSTYLE","نمط الجدول Table Style","خصائص الطبقة Layer","مساحة العمل Workspace"], answer:0,
-  explain:"DIMSTYLE يدير أنماط الأبعاد كاملة: الأسهم والنص والوحدات والمقياس العام للبُعد."},
- {type:"bins", skill:"إدارة الرسم والإخراج", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
-  bins:[{id:"org",name:"🗂️ تنظيم الرسم"},{id:"out",name:"🖨️ إخراج وطباعة"}],
-  items:[{id:"i1",label:"LAYER — الطبقات",bin:"org"},{id:"i2",label:"BLOCK — إنشاء بلوك",bin:"org"},
-         {id:"i3",label:"PLOT — طباعة",bin:"out"},{id:"i4",label:"EXPORTPDF — تصدير PDF",bin:"out"}],
-  explain:"LAYER وBLOCK ينظّمان محتوى الرسم، بينما PLOT وEXPORTPDF يجهّزانه للإخراج على الورق أو كملف PDF."},
- {type:"tf", skill:"البلوكات", q:"تُفتح أداة Design Center بالاختصار Ctrl+1، وتتيح سحب بلوكات وطبقات وأنماط من ملفات رسم أخرى إلى رسمك الحالي.",
-  answer:false, explain:"خطأ في الاختصار: Design Center تُفتح بـ Ctrl+2، أما Ctrl+1 فيفتح لوحة الخصائص Properties. ووظيفتها فعلًا سحب البلوكات والطبقات والأنماط من ملفات أخرى."},
- {type:"order", skill:"الإخراج والطباعة", q:"رتّب خطوات طباعة لوحة بمقياس رسم محدد (اسحب الخطوات أو استخدم الأسهم):",
-  steps:["افتح نافذة الطباعة بأمر PLOT","اختر الطابعة ومقاس الورق","حدّد منطقة الطباعة ومقياس الرسم","عاين اللوحة بـ Preview ثم اطبع"],
-  explain:"المعاينة قبل الطباعة تكشف أخطاء المقياس والهوامش قبل إهدار الورق."},
- {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة خصائص الطبقات Layer Properties:",
-  target:"layers",
-  zones:[{id:"block",label:"أداة إدراج البلوك INSERT BLOCK",icon:"block",x:12,y:26},{id:"xref",label:"أداة المراجع الخارجية XREF",icon:"xref",x:30,y:26},
-         {id:"layers",label:"أداة خصائص الطبقات LAYER PROPERTIES",icon:"layers",x:48,y:26},{id:"purge",label:"أداة التنظيف PURGE",icon:"purge",x:66,y:26},
-         {id:"plot",label:"أداة الطباعة PLOT",icon:"plot",x:84,y:26},{id:"dim",label:"أداة البعد الخطي DIMLINEAR",icon:"dim",x:48,y:68}],
-  explain:"أيقونة الطبقات على شكل أوراق متراكبة، وتفتح مدير الطبقات للتحكم في الألوان وأنواع الخطوط."},
- {type:"match", skill:"إدارة الرسم", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
-  pairs:[{id:"p1",left:"WBLOCK",right:"حفظ بلوك في ملف dwg مستقل"},{id:"p2",left:"TABLE",right:"إنشاء جدول بصفوف وأعمدة"},
-         {id:"p3",left:"SPLINE",right:"رسم منحنى حر بنقاط تحكم"},{id:"p4",left:"JOIN",right:"ضم عناصر متصلة في عنصر واحد"}],
-  explain:"أوامر متقدمة من محاور الدورة: البلوكات والجداول والمنحنيات ودمج العناصر."},
- {type:"mcq", skill:"الجداول", q:"لإدراج جدول كميات بصفوف وأعمدة قابلة للتحرير داخل اللوحة تستخدم أمر:",
-  options:["TABLE","MTEXT","HATCH","BLOCK"], answer:0,
-  explain:"TABLE ينشئ جدولًا يتحكم في مظهره نمط الجدول Table Style، وهو مناسب لجداول الكميات والتشطيبات."},
- {type:"tf", skill:"الملفات والقوالب", q:"ملف القالب Template امتداده dwt ويحفظ الطبقات والأنماط الجاهزة لبدء رسومات جديدة.",
-  answer:true, explain:"صحيح، والبدء من قالب معدّ مسبقًا يوفّر إعادة ضبط الطبقات وأنماط النصوص والأبعاد في كل ملف."},
- {type:"mcq", skill:"إدارة الرسم", q:"ميزة المرجع الخارجي XREF عن إدراج بلوك عادي هي أنه:",
-  options:["يبقى مرتبطًا بملفه الأصلي ويتحدّث عند تعديله","لا يمكن حذفه من الرسم أبدًا","يُطبع بألوان مختلفة دائمًا","يمنع حفظ الملف حتى فكّ ارتباطه"], answer:0,
-  explain:"XREF يربط ملف رسم خارجيًا كمرجع، فتنعكس تعديلات الملف الأصلي على رسمك عند إعادة تحميله."},
- {type:"tf", skill:"إدارة الرسم", q:"أمر PURGE يحذف العناصر المرسومة غير المستخدمة من مساحة الرسم.",
-  answer:false, explain:"خطأ: PURGE يحذف التعريفات غير المستخدمة مثل الطبقات والبلوكات والأنماط الفارغة، ولا يمسّ أي عنصر مرسوم."},
- {type:"shortcut", skill:"إدارة الرسم", q:"أكمل اختصار أمر التنظيف PURGE:", prompt:"Command: PURGE  →  shortcut =",
-  options:["PU","PG","PR","PE"], answer:0,
-  explain:"اختصار PURGE هو PU، أما PE فهو اختصار أمر تحرير الـ Polyline وهو PEDIT."},
- {type:"label", skill:"الواجهة والأدوات", scene:"interface",
-  q:"اسحب اسم كل أداة متقدمة وأفلته على أيقونتها الصحيحة:",
-  items:[{id:"xref",label:"XREF — مرجع خارجي"},{id:"purge",label:"PURGE — تنظيف"},{id:"plot",label:"PLOT — طباعة"},{id:"table",label:"TABLE — جدول"}],
-  slots:[{id:"s1",accept:"xref",icon:"xref",x:14,y:20},{id:"s2",accept:"purge",icon:"purge",x:38,y:20},{id:"s3",accept:"plot",icon:"plot",x:62,y:20},{id:"s4",accept:"table",icon:"table",x:86,y:20}],
-  explain:"حلقات الربط للمرجع الخارجي XREF، وأداة التنظيف لـ PURGE، والطابعة لـ PLOT، والشبكة المقسمة للجدول TABLE."},
- {type:"mcq", skill:"الإخراج والطباعة", q:"لإظهار الرسم نفسه بمقياسين مختلفين على لوحة واحدة تستخدم:",
-  options:["منفذي عرض Viewports بمقياس مختلف في Layout","طبقتين مختلفتين للرسم نفسه","ملفين منفصلين حتمًا لكل مقياس","أمر SCALE على كل عناصر الرسم"], answer:0,
-  explain:"كل Viewport نافذة على مساحة النموذج Model Space بمقياسها الخاص، فيظهر الرسم بمقاييس متعددة على اللوحة نفسها."},
- {type:"bins", skill:"إدارة الرسم", q:"صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
-  bins:[{id:"blocks",name:"🧩 بلوكات ومراجع"},{id:"dims",name:"📐 أبعاد متقدمة"}],
-  items:[{id:"i1",label:"ATTDEF — تعريف سمة",bin:"blocks"},{id:"i2",label:"XREF — مرجع خارجي",bin:"blocks"},
-         {id:"i3",label:"DIMCONTINUE — بُعد متسلسل",bin:"dims"},{id:"i4",label:"DIMBASELINE — بُعد من خط أساس",bin:"dims"}],
-  explain:"ATTDEF وXREF من أدوات البلوكات والمراجع، بينما DIMCONTINUE وDIMBASELINE يبنيان سلاسل أبعاد متصلة أو من خط أساس واحد."},
- {type:"tf", skill:"البلوكات", q:"سمات البلوك Attributes تخزّن بيانات مثل رقم الباب ونوعه، ويمكن استخراجها في جداول حصر.",
-  answer:true, explain:"صحيح، ولهذا تُستخدم البلوكات ذات السمات في حصر الأبواب والشبابيك والعناصر المتكررة."},
- {type:"order", skill:"البلوكات", q:"رتّب خطوات إنشاء بلوك بأمر BLOCK (اسحب الخطوات أو استخدم الأسهم):",
-  steps:["شغّل أمر BLOCK بكتابة B ثم Enter","اكتب اسمًا واضحًا للبلوك","حدّد نقطة الأساس التي سيُدرج البلوك منها","اختر عناصر البلوك ثم اضغط OK لإنشائه"],
-  explain:"نقطة الأساس هي مقبض إدراج البلوك، واختيارها بدقة (كمنتصف الباب) يسهّل وضعه في مكانه الصحيح كل مرة."},
- {type:"hotspot", skill:"الواجهة والأدوات", q:"انقر على أداة الطباعة PLOT في شريط الأدوات:",
-  target:"plot",
-  zones:[{id:"xref",label:"أداة المراجع الخارجية XREF",icon:"xref",x:12,y:26},{id:"purge",label:"أداة التنظيف PURGE",icon:"purge",x:30,y:26},
-         {id:"table",label:"أداة الجدول TABLE",icon:"table",x:48,y:26},{id:"layers",label:"أداة خصائص الطبقات LAYER PROPERTIES",icon:"layers",x:66,y:26},
-         {id:"plot",label:"أداة الطباعة PLOT",icon:"plot",x:84,y:26},{id:"block",label:"أداة إدراج البلوك INSERT BLOCK",icon:"block",x:48,y:68}],
-  explain:"أيقونة PLOT على شكل طابعة، وتفتح نافذة إعدادات الطباعة لاختيار الطابعة والورق والمقياس."},
- {type:"match", skill:"إدارة الرسم", q:"وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
-  pairs:[{id:"p1",left:"XREF",right:"ربط ملف رسم خارجي كمرجع"},{id:"p2",left:"PURGE",right:"حذف تعريفات غير مستخدمة من الملف"},
-         {id:"p3",left:"ATTDEF",right:"تعريف سمة بيانات داخل بلوك"},{id:"p4",left:"VIEWPORT",right:"منفذ عرض بمقياس محدد في Layout"}],
-  explain:"أدوات متقدمة لإدارة الملفات الكبيرة: المراجع والتنظيف وسمات البلوكات ومنافذ العرض."},
- {type:"mcq", skill:"الإخراج والطباعة", q:"جدول أنماط الطباعة المعتمد على ألوان العناصر امتداد ملفه:",
-  options:["CTB","DWG","DWT","BAK"], answer:0,
-  explain:"ملف CTB يربط كل لون في الرسم بلون وسمك خط عند الطباعة، بينما DWG للرسم وDWT للقالب وBAK نسخة احتياطية."},
- {type:"tf", skill:"البلوكات", q:"إعادة تعريف بلوك في الرسم لا تؤثر على النسخ المدرجة منه سابقًا.",
-  answer:false, explain:"خطأ: كل النسخ المدرجة مراجع لتعريف واحد، فتتحدّث جميعها تلقائيًا عند إعادة تعريف البلوك."}
-]
+ "easy": [
+  {
+   "type": "mcq",
+   "skill": "القوائم والأوامر",
+   "q": "يمكن تفعيل أمر Multiline عن طريق شريط القوائم المنسدلة، ثم نختار الأمر Multiline من قائمة:",
+   "options": [
+    "Draw",
+    "Modify",
+    "Format",
+    "Manage"
+   ],
+   "answer": 0,
+   "explain": "أمر MLINE لرسم الخطوط المتعددة المتوازية موجود في قائمة Draw."
+  },
+  {
+   "type": "mcq",
+   "skill": "القوائم والأوامر",
+   "q": "لنسخ العناصر من ملف لآخر يمكننا استخدام أوامر Copy & Paste الموجودة في قائمة:",
+   "options": [
+    "Edit",
+    "Draw",
+    "Insert",
+    "Standard"
+   ],
+   "answer": 0,
+   "explain": "أوامر النسخ واللصق بين الملفات موجودة في قائمة Edit."
+  },
+  {
+   "type": "mcq",
+   "skill": "القوائم والأوامر",
+   "q": "تنتمي الأوامر الآتية (POLYLINE, ARC, CIRCLE) إلى قائمة:",
+   "options": [
+    "Draw",
+    "Modify",
+    "Format",
+    "Plot"
+   ],
+   "answer": 0,
+   "explain": "كلها أوامر رسم وإنشاء عناصر جديدة، فمكانها قائمة Draw."
+  },
+  {
+   "type": "mcq",
+   "skill": "إعدادات الرسم",
+   "q": "لتفعيل رسم الخطوط المتعامدة يتم تنشيط الحالة Ortho عن طريق الضغط على الزر … من لوحة المفاتيح:",
+   "options": [
+    "F8",
+    "F3",
+    "F6",
+    "F5"
+   ],
+   "answer": 0,
+   "explain": "F8 يبدّل وضع Ortho، بينما F3 للالتقاط Object Snap وF7 للشبكة Grid."
+  },
+  {
+   "type": "mcq",
+   "skill": "أوامر الرسم",
+   "q": "نستطيع رسم مضلع ذي (7) أضلاع بمعلومية ضلعه باستخدام أمر:",
+   "options": [
+    "Polygon",
+    "Polyline",
+    "Rectangle",
+    "Parallel"
+   ],
+   "answer": 0,
+   "explain": "أمر POLYGON يرسم مضلعًا منتظمًا بعدد الأضلاع الذي تحدّده، بخيار Edge لمعلومية الضلع."
+  },
+  {
+   "type": "mcq",
+   "skill": "واجهة البرنامج",
+   "q": "يُستخدم الأمر … لتوجيه وتحريك الملف (مجال الرؤية) في الاتجاه المطلوب:",
+   "options": [
+    "PAN",
+    "MOVE",
+    "SCALE",
+    "MATCH"
+   ],
+   "answer": 0,
+   "explain": "PAN يزيح مجال الرؤية فقط دون تحريك العناصر نفسها، بخلاف MOVE."
+  },
+  {
+   "type": "tf",
+   "skill": "التراجع والإعادة",
+   "q": "أثناء العمل يمكننا التراجع عن آخر خطوة تم تنفيذها من خلال الاختصار U ثم ENTER.",
+   "answer": true,
+   "explain": "صحيح، كتابة U ثم Enter تتراجع عن آخر إجراء، وكذلك Ctrl+Z."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر الرسم",
+   "q": "الأمر Spline هو الخيار الأفضل لرسم خطوط منحنية في برنامج أوتوكاد.",
+   "answer": true,
+   "explain": "صحيح، SPLINE يرسم منحنى حرًا يمر بمجموعة نقاط، واختصاره SPL."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر التعديل",
+   "q": "لحذف العناصر من خلال الأمر Erase يتم تفعيله من خلال الاختصار (E) ثم ENTER.",
+   "answer": true,
+   "explain": "صحيح، اختصار ERASE هو حرف E."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر التعديل",
+   "q": "عند استخدام الأمر Move، يجب تحديد نقطة الأساس (Base Point) أولًا ثم نقطة الوجهة (Second Point).",
+   "answer": true,
+   "explain": "صحيح، نقطة الأساس هي مقبض النقل، ونقطة الوجهة هي موضعه الجديد."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر الرسم",
+   "q": "بديلًا عن الأمر LINE يمكن استخدام الأمر Spline لرسم خطوط مستقيمة أفقية أو رأسية أو مائلة.",
+   "answer": false,
+   "explain": "خطأ: SPLINE للمنحنيات الحرة، أما الخطوط المستقيمة فبأمر LINE."
+  },
+  {
+   "type": "tf",
+   "skill": "معلومات عامة",
+   "q": "يُعد برنامج AutoCAD من إحدى إصدارات شركة Microsoft.",
+   "answer": false,
+   "explain": "خطأ: AutoCAD من إصدارات شركة Autodesk."
+  },
+  {
+   "type": "shortcut",
+   "skill": "الاختصارات",
+   "q": "أكمل اختصار أمر النسخ COPY:",
+   "prompt": "Command: COPY  →  shortcut =",
+   "options": [
+    "CO",
+    "MO",
+    "RO",
+    "TR"
+   ],
+   "answer": 0,
+   "explain": "اختصار COPY هو CO، ويعمل أيضًا الاختصار CP."
+  },
+  {
+   "type": "shortcut",
+   "skill": "الاختصارات",
+   "q": "لتفعيل أمر Array هناك ثلاث طرق؛ منها عن طريق كتابة الاختصار … في شريط الأوامر:",
+   "prompt": "Command: ARRAY  →  shortcut =",
+   "options": [
+    "AR",
+    "AA",
+    "AY",
+    "A"
+   ],
+   "answer": 0,
+   "explain": "اختصار ARRAY هو AR، أما AA فهو اختصار AREA لحساب المساحة."
+  },
+  {
+   "type": "label",
+   "skill": "الواجهة والأدوات",
+   "scene": "interface",
+   "q": "اسحب اسم كل أداة وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
+   "items": [
+    {
+     "id": "move",
+     "label": "MOVE — تحريك"
+    },
+    {
+     "id": "copy",
+     "label": "COPY — نسخ"
+    },
+    {
+     "id": "trim",
+     "label": "TRIM — تقليم"
+    },
+    {
+     "id": "mirror",
+     "label": "MIRROR — انعكاس"
+    }
+   ],
+   "slots": [
+    {
+     "id": "s1",
+     "accept": "move",
+     "x": 14,
+     "y": 20,
+     "icon": "move"
+    },
+    {
+     "id": "s2",
+     "accept": "copy",
+     "x": 38,
+     "y": 20,
+     "icon": "copy"
+    },
+    {
+     "id": "s3",
+     "accept": "trim",
+     "x": 62,
+     "y": 20,
+     "icon": "trim"
+    },
+    {
+     "id": "s4",
+     "accept": "mirror",
+     "x": 86,
+     "y": 20,
+     "icon": "mirror"
+    }
+   ],
+   "explain": "الأسهم الأربعة للتحريك MOVE، والمربعان المتداخلان للنسخ COPY، والمقص للتقليم TRIM، والمثلثان المتقابلان للانعكاس MIRROR."
+  },
+  {
+   "type": "label",
+   "skill": "الواجهة والأدوات",
+   "scene": "interface",
+   "q": "اسحب اسم كل أداة وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
+   "items": [
+    {
+     "id": "arc",
+     "label": "ARC — قوس"
+    },
+    {
+     "id": "line",
+     "label": "LINE — خط"
+    },
+    {
+     "id": "circle",
+     "label": "CIRCLE — دائرة"
+    },
+    {
+     "id": "erase",
+     "label": "ERASE — حذف"
+    }
+   ],
+   "slots": [
+    {
+     "id": "s1",
+     "accept": "arc",
+     "x": 14,
+     "y": 20,
+     "icon": "arc"
+    },
+    {
+     "id": "s2",
+     "accept": "line",
+     "x": 38,
+     "y": 20,
+     "icon": "line"
+    },
+    {
+     "id": "s3",
+     "accept": "circle",
+     "x": 62,
+     "y": 20,
+     "icon": "circle"
+    },
+    {
+     "id": "s4",
+     "accept": "erase",
+     "x": 86,
+     "y": 20,
+     "icon": "erase"
+    }
+   ],
+   "explain": "القوس المنحني لأداة ARC، والخط المستقيم لـ LINE، والدائرة لـ CIRCLE، والممحاة للحذف ERASE."
+  },
+  {
+   "type": "bins",
+   "skill": "أوامر الرسم والتعديل",
+   "q": "صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+   "bins": [
+    {
+     "id": "draw",
+     "name": "✏️ أوامر رسم"
+    },
+    {
+     "id": "edit",
+     "name": "🛠️ أوامر تعديل"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "label": "LINE — خط",
+     "bin": "draw"
+    },
+    {
+     "id": "i2",
+     "label": "CIRCLE — دائرة",
+     "bin": "draw"
+    },
+    {
+     "id": "i3",
+     "label": "MOVE — تحريك",
+     "bin": "edit"
+    },
+    {
+     "id": "i4",
+     "label": "COPY — نسخ",
+     "bin": "edit"
+    }
+   ],
+   "explain": "LINE وCIRCLE ينشئان عناصر جديدة، أما MOVE وCOPY فيتعاملان مع عناصر موجودة."
+  },
+  {
+   "type": "bins",
+   "skill": "أوامر الرسم والتعديل",
+   "q": "صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+   "bins": [
+    {
+     "id": "draw",
+     "name": "✏️ أوامر رسم"
+    },
+    {
+     "id": "edit",
+     "name": "🛠️ أوامر تعديل"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "label": "POLYGON — مضلع",
+     "bin": "draw"
+    },
+    {
+     "id": "i2",
+     "label": "MULTILINE — خطوط متعددة",
+     "bin": "draw"
+    },
+    {
+     "id": "i3",
+     "label": "TRIM — تقليم",
+     "bin": "edit"
+    },
+    {
+     "id": "i4",
+     "label": "OFFSET — إزاحة",
+     "bin": "edit"
+    }
+   ],
+   "explain": "POLYGON وMULTILINE من قائمة Draw، بينما TRIM وOFFSET من قائمة Modify."
+  },
+  {
+   "type": "order",
+   "skill": "أوامر التعديل",
+   "q": "رتّب خطوات تنفيذ أمر MOVE (اسحب الخطوات أو استخدم الأسهم):",
+   "steps": [
+    "شغّل أمر MOVE بكتابة M ثم Enter",
+    "اختر العناصر المراد تحريكها واضغط Enter",
+    "حدّد نقطة الأساس Base Point",
+    "حدّد نقطة الوجهة Second Point"
+   ],
+   "explain": "يطلب الأمر تحديد العناصر أولًا، ثم نقطة الأساس، ثم نقطة الوجهة."
+  },
+  {
+   "type": "order",
+   "skill": "أوامر الرسم",
+   "q": "رتّب خطوات رسم دائرة بمعلومية نقطتين تمثلان قطر الدائرة (اسحب الخطوات أو استخدم الأسهم):",
+   "steps": [
+    "شغّل أمر CIRCLE",
+    "فعّل الخيار الفرعي (2P)",
+    "حدّد النقطة الأولى من القطر",
+    "حدّد النقطة الثانية من القطر"
+   ],
+   "explain": "الخيار 2P يرسم الدائرة من نقطتي طرفي قطرها."
+  },
+  {
+   "type": "hotspot",
+   "skill": "الواجهة والأدوات",
+   "q": "انقر على أداة التقليم TRIM في شريط الأدوات:",
+   "target": "trim",
+   "zones": [
+    {
+     "id": "line",
+     "label": "أداة الخط LINE",
+     "icon": "line",
+     "x": 12,
+     "y": 26
+    },
+    {
+     "id": "circle",
+     "label": "أداة الدائرة CIRCLE",
+     "icon": "circle",
+     "x": 30,
+     "y": 26
+    },
+    {
+     "id": "rect",
+     "label": "أداة المستطيل RECTANGLE",
+     "icon": "rect",
+     "x": 48,
+     "y": 26
+    },
+    {
+     "id": "trim",
+     "label": "أداة التقليم TRIM",
+     "icon": "trim",
+     "x": 66,
+     "y": 26
+    },
+    {
+     "id": "hatch",
+     "label": "أداة التهشير HATCH",
+     "icon": "hatch",
+     "x": 84,
+     "y": 26
+    },
+    {
+     "id": "move",
+     "label": "أداة التحريك MOVE",
+     "icon": "move",
+     "x": 48,
+     "y": 68
+    }
+   ],
+   "explain": "أيقونة TRIM على شكل مقص، ووظيفتها قص الأجزاء غير المرغوب فيها من الأشكال المتقاطعة."
+  },
+  {
+   "type": "hotspot",
+   "skill": "الواجهة والأدوات",
+   "q": "انقر على أداة النسخ COPY في شريط الأدوات:",
+   "target": "copy",
+   "zones": [
+    {
+     "id": "line",
+     "label": "أداة الخط LINE",
+     "icon": "line",
+     "x": 12,
+     "y": 26
+    },
+    {
+     "id": "arc",
+     "label": "أداة القوس ARC",
+     "icon": "arc",
+     "x": 30,
+     "y": 26
+    },
+    {
+     "id": "rect",
+     "label": "أداة المستطيل RECTANGLE",
+     "icon": "rect",
+     "x": 48,
+     "y": 26
+    },
+    {
+     "id": "copy",
+     "label": "أداة النسخ COPY",
+     "icon": "copy",
+     "x": 66,
+     "y": 26
+    },
+    {
+     "id": "erase",
+     "label": "أداة الحذف ERASE",
+     "icon": "erase",
+     "x": 84,
+     "y": 26
+    },
+    {
+     "id": "move",
+     "label": "أداة التحريك MOVE",
+     "icon": "move",
+     "x": 48,
+     "y": 68
+    }
+   ],
+   "explain": "أيقونة COPY على شكل مربعين متداخلين، وتنشئ نسخًا جديدة مع بقاء الأصل في مكانه."
+  },
+  {
+   "type": "match",
+   "skill": "أوامر الرسم والتعديل",
+   "q": "وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "LINE",
+     "right": "رسم خط مستقيم"
+    },
+    {
+     "id": "p2",
+     "left": "CIRCLE",
+     "right": "رسم دائرة"
+    },
+    {
+     "id": "p3",
+     "left": "MOVE",
+     "right": "تحريك عنصر من مكانه"
+    },
+    {
+     "id": "p4",
+     "left": "ERASE",
+     "right": "حذف عناصر من الرسم"
+    }
+   ],
+   "explain": "أربعة من أكثر الأوامر استخدامًا في بداية أي رسم."
+  },
+  {
+   "type": "match",
+   "skill": "أوامر الرسم والتعديل",
+   "q": "وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "PAN",
+     "right": "إزاحة مجال الرؤية دون تحريك العناصر"
+    },
+    {
+     "id": "p2",
+     "left": "SPLINE",
+     "right": "رسم خط منحنى حر"
+    },
+    {
+     "id": "p3",
+     "left": "POLYGON",
+     "right": "رسم مضلع منتظم الأضلاع"
+    },
+    {
+     "id": "p4",
+     "left": "OFFSET",
+     "right": "نسخة موازية بمسافة محددة"
+    }
+   ],
+   "explain": "PAN للعرض، وSPLINE وPOLYGON للرسم، وOFFSET للتعديل الموازي."
+  }
+ ],
+ "medium": [
+  {
+   "type": "mcq",
+   "skill": "القوائم والأوامر",
+   "q": "يمكننا تفعيل الأمر Offset عن طريق الاختيار من شريط القوائم المنسدلة:",
+   "options": [
+    "Modify",
+    "Format",
+    "Manage",
+    "Draw"
+   ],
+   "answer": 0,
+   "explain": "OFFSET أمر تعديل، فمكانه قائمة Modify ولوحة Modify في تبويب Home، واختصاره O."
+  },
+  {
+   "type": "mcq",
+   "skill": "النصوص",
+   "q": "يمكننا تفعيل أمر الكتابة Text من خلال القسم … المتفرع من التبويب Home.",
+   "options": [
+    "Annotation",
+    "Format",
+    "Layers",
+    "Draw"
+   ],
+   "answer": 0,
+   "explain": "لوحة Annotation في تبويب Home تضم أدوات النصوص والأبعاد."
+  },
+  {
+   "type": "mcq",
+   "skill": "الواجهة والأدوات",
+   "q": "أيقونة الأمر Chamfer تكون خلف أيقونة الأمر:",
+   "options": [
+    "Fillet",
+    "Explode",
+    "Array",
+    "Scale"
+   ],
+   "answer": 0,
+   "explain": "CHAMFER وFILLET في قائمة منسدلة واحدة بلوحة Modify، تظهر أيقونة أحدهما وتختبئ الأخرى خلفها."
+  },
+  {
+   "type": "mcq",
+   "skill": "الطبقات",
+   "q": "لإظهار عناصر ومكونات طبقة واحدة على شاشة الرسم فإننا نفعّل الخيار … بقائمة Layers:",
+   "options": [
+    "Isolate",
+    "Filter",
+    "Off",
+    "Freeze"
+   ],
+   "answer": 0,
+   "explain": "Isolate يخفي جميع الطبقات عدا الطبقة التي يتم تحديدها."
+  },
+  {
+   "type": "mcq",
+   "skill": "الطباعة",
+   "q": "في الجزء Plot area، وعند طباعة جميع العناصر والمكونات بملف الرسم فإننا نختار:",
+   "options": [
+    "Extents",
+    "Window",
+    "Display",
+    "Limits"
+   ],
+   "answer": 0,
+   "explain": "Extents يطبع كل عناصر الرسم مهما كان موضعها، بينما Window يطبع منطقة تحدّدها بنفسك."
+  },
+  {
+   "type": "mcq",
+   "skill": "الطباعة",
+   "q": "لتحويل العناصر الملونة إلى اللون الرمادي في خيارات الطباعة من خلال الأمر الفرعي:",
+   "options": [
+    "Monochrome",
+    "None",
+    "acad.ctb",
+    "Screening"
+   ],
+   "answer": 0,
+   "explain": "جدول أنماط الطباعة Monochrome يحوّل كل الألوان إلى درجات الرمادي/الأسود عند الطباعة."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر التعديل",
+   "q": "الأمر Offset يُستخدم لإنشاء نسخة موازية لكائن ما على مسافة محددة.",
+   "answer": true,
+   "explain": "صحيح، واختصاره الحرف O، ويعمل مع الخطوط والدوائر والمستطيلات وغيرها."
+  },
+  {
+   "type": "tf",
+   "skill": "الأبعاد",
+   "q": "الأبعاد التي يتم إنشاؤها باستخدام الأمر Aligned تقيس المسافة الحقيقية بين نقطتين، بغض النظر عن ميل الخط.",
+   "answer": true,
+   "explain": "صحيح، فالبُعد المحاذي يوازي الخط الواصل بين النقطتين مهما كان ميله."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر التعديل",
+   "q": "يمكن استخدام الأمر Explode لتفكيك كتلة (Block) أو خط متعدد (Polyline) إلى مكوناته الأساسية.",
+   "answer": true,
+   "explain": "صحيح، فيتحول المستطيل مثلًا إلى خطوط منفصلة يمكن التحكم في كل منها على حدة."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر التعديل",
+   "q": "يمكن للأمر Fillet تمديد الخطوط غير المتقاطعة حتى تتقاطع ويتم عمل الوصلة الدائرية.",
+   "answer": true,
+   "explain": "صحيح، يمدّ FILLET الخطين حتى يلتقيا ثم يصل بينهما بقوس الاستدارة."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر التعديل",
+   "q": "الأمر Array لا يدعم إنشاء مصفوفة على طول مسار منحني (Path Array).",
+   "answer": false,
+   "explain": "خطأ: يدعم ARRAY ثلاثة أنواع: Rectangular وPolar وPath على طول مسار."
+  },
+  {
+   "type": "tf",
+   "skill": "التهشير",
+   "q": "لا يمكن للأمر Hatch تعبئة مساحة مغلقة (تهشير) بمزيج لوني.",
+   "answer": false,
+   "explain": "خطأ: خيار Gradient يعبّئ المساحة المغلقة بتدرّج لوني بين لونين يتم التداخل بينهما."
+  },
+  {
+   "type": "shortcut",
+   "skill": "الاختصارات",
+   "q": "يُستخدم الأمر Scale لتكبير أو تصغير الشكل المختار بشكل فعلي واختصاره:",
+   "prompt": "Command: SCALE  →  shortcut =",
+   "options": [
+    "SC",
+    "SE",
+    "SL",
+    "S"
+   ],
+   "answer": 0,
+   "explain": "اختصار SCALE هو SC، أما S فهو اختصار STRETCH."
+  },
+  {
+   "type": "shortcut",
+   "skill": "الاختصارات",
+   "q": "أكمل اختصار أمر التقليم TRIM:",
+   "prompt": "Command: TRIM  →  shortcut =",
+   "options": [
+    "TR",
+    "TM",
+    "TI",
+    "TC"
+   ],
+   "answer": 0,
+   "explain": "اختصار TRIM هو TR، أما حرف T وحده فيشغّل أمر النص MTEXT."
+  },
+  {
+   "type": "label",
+   "skill": "قراءة المسقط",
+   "scene": "plan",
+   "q": "اسحب اسم كل عنصر معماري وأفلته على مكانه الصحيح في المسقط:",
+   "items": [
+    {
+     "id": "door",
+     "label": "باب"
+    },
+    {
+     "id": "window",
+     "label": "شباك"
+    },
+    {
+     "id": "wall",
+     "label": "حائط"
+    },
+    {
+     "id": "axis",
+     "label": "محور"
+    }
+   ],
+   "slots": [
+    {
+     "id": "s1",
+     "accept": "window",
+     "x": 50,
+     "y": 12
+    },
+    {
+     "id": "s2",
+     "accept": "wall",
+     "x": 88,
+     "y": 48
+    },
+    {
+     "id": "s3",
+     "accept": "axis",
+     "x": 12,
+     "y": 48
+    },
+    {
+     "id": "s4",
+     "accept": "door",
+     "x": 34,
+     "y": 88
+    }
+   ],
+   "explain": "الشباك يظهر كخطوط متوازية داخل الحائط، والباب بقوس يوضح اتجاه الفتح، والمحور خط متقطع طويل ينتهي بدائرة."
+  },
+  {
+   "type": "label",
+   "skill": "الواجهة والأدوات",
+   "scene": "interface",
+   "q": "اسحب اسم كل أداة تعديل وأفلته على أيقونتها الصحيحة في شريط الأدوات:",
+   "items": [
+    {
+     "id": "offset",
+     "label": "OFFSET — إزاحة"
+    },
+    {
+     "id": "mirror",
+     "label": "MIRROR — انعكاس"
+    },
+    {
+     "id": "array",
+     "label": "ARRAY — مصفوفة"
+    },
+    {
+     "id": "fillet",
+     "label": "FILLET — استدارة"
+    }
+   ],
+   "slots": [
+    {
+     "id": "s1",
+     "accept": "offset",
+     "x": 14,
+     "y": 20,
+     "icon": "offset"
+    },
+    {
+     "id": "s2",
+     "accept": "mirror",
+     "x": 38,
+     "y": 20,
+     "icon": "mirror"
+    },
+    {
+     "id": "s3",
+     "accept": "array",
+     "x": 62,
+     "y": 20,
+     "icon": "array"
+    },
+    {
+     "id": "s4",
+     "accept": "fillet",
+     "x": 86,
+     "y": 20,
+     "icon": "fillet"
+    }
+   ],
+   "explain": "المربعان المزاحان للإزاحة OFFSET، والمثلثان المتقابلان للانعكاس MIRROR، والنقاط المنتظمة للمصفوفة ARRAY، والركن المستدير لـ FILLET."
+  },
+  {
+   "type": "bins",
+   "skill": "الأبعاد والتعديل",
+   "q": "صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+   "bins": [
+    {
+     "id": "edit",
+     "name": "🛠️ أوامر تعديل"
+    },
+    {
+     "id": "dim",
+     "name": "📐 أوامر أبعاد"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "label": "TRIM — تقليم",
+     "bin": "edit"
+    },
+    {
+     "id": "i2",
+     "label": "EXTEND — تمديد",
+     "bin": "edit"
+    },
+    {
+     "id": "i3",
+     "label": "DIMLINEAR — بُعد خطي",
+     "bin": "dim"
+    },
+    {
+     "id": "i4",
+     "label": "DIMALIGNED — بُعد محاذٍ",
+     "bin": "dim"
+    }
+   ],
+   "explain": "TRIM وEXTEND يعدّلان حدود العناصر، بينما أوامر DIM تضع الأبعاد على الرسم."
+  },
+  {
+   "type": "bins",
+   "skill": "الطبقات والتعديل",
+   "q": "صنّف كل خيار بسحبه إلى مجموعته الصحيحة:",
+   "bins": [
+    {
+     "id": "edit",
+     "name": "🛠️ أوامر تعديل"
+    },
+    {
+     "id": "layers",
+     "name": "🗂️ خيارات طبقات"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "label": "BREAK — إزالة جزء بين نقطتين",
+     "bin": "edit"
+    },
+    {
+     "id": "i2",
+     "label": "JOIN — ربط العناصر",
+     "bin": "edit"
+    },
+    {
+     "id": "i3",
+     "label": "ISOLATE — عزل طبقة",
+     "bin": "layers"
+    },
+    {
+     "id": "i4",
+     "label": "SET CURRENT — الطبقة الحالية",
+     "bin": "layers"
+    }
+   ],
+   "explain": "BREAK وJOIN يعدّلان العناصر نفسها، بينما ISOLATE وSET CURRENT يتحكمان في الطبقات."
+  },
+  {
+   "type": "order",
+   "skill": "أوامر التعديل",
+   "q": "رتّب خطوات تنفيذ أمر OFFSET (اسحب الخطوات أو استخدم الأسهم):",
+   "steps": [
+    "شغّل أمر OFFSET بكتابة O ثم Enter",
+    "أدخل مسافة الإزاحة واضغط Enter",
+    "اختر العنصر المراد إزاحته",
+    "انقر في الجهة التي تريد ظهور النسخة فيها"
+   ],
+   "explain": "في OFFSET تُدخل المسافة أولًا، ثم تختار العنصر وتحدّد جهة النسخة الموازية."
+  },
+  {
+   "type": "order",
+   "skill": "أوامر التعديل",
+   "q": "رتّب خطوات تنفيذ أمر MIRROR (اسحب الخطوات أو استخدم الأسهم):",
+   "steps": [
+    "شغّل أمر MIRROR بكتابة MI ثم Enter",
+    "اختر العناصر المراد عكسها واضغط Enter",
+    "حدّد النقطة الأولى لمحور الانعكاس",
+    "حدّد النقطة الثانية واختر الاحتفاظ بالأصل أو حذفه"
+   ],
+   "explain": "محور الانعكاس خط وهمي يمر بالنقطتين اللتين تحدّدهما، وتظهر الصورة المعكوسة على الجهة الأخرى منه."
+  },
+  {
+   "type": "hotspot",
+   "skill": "الواجهة والأدوات",
+   "q": "انقر على أداة التهشير HATCH في شريط الأدوات:",
+   "target": "hatch",
+   "zones": [
+    {
+     "id": "offset",
+     "label": "أداة الإزاحة OFFSET",
+     "icon": "offset",
+     "x": 12,
+     "y": 26
+    },
+    {
+     "id": "mirror",
+     "label": "أداة الانعكاس MIRROR",
+     "icon": "mirror",
+     "x": 30,
+     "y": 26
+    },
+    {
+     "id": "array",
+     "label": "أداة المصفوفة ARRAY",
+     "icon": "array",
+     "x": 48,
+     "y": 26
+    },
+    {
+     "id": "hatch",
+     "label": "أداة التهشير HATCH",
+     "icon": "hatch",
+     "x": 66,
+     "y": 26
+    },
+    {
+     "id": "fillet",
+     "label": "أداة الاستدارة FILLET",
+     "icon": "fillet",
+     "x": 84,
+     "y": 26
+    },
+    {
+     "id": "dim",
+     "label": "أداة البعد الخطي DIMLINEAR",
+     "icon": "dim",
+     "x": 48,
+     "y": 68
+    }
+   ],
+   "explain": "أيقونة HATCH مربع مملوء بخطوط مائلة، وتُستخدم لتهشير المساحات المغلقة."
+  },
+  {
+   "type": "hotspot",
+   "skill": "الواجهة والأدوات",
+   "q": "انقر على أداة المصفوفة ARRAY في شريط الأدوات:",
+   "target": "array",
+   "zones": [
+    {
+     "id": "offset",
+     "label": "أداة الإزاحة OFFSET",
+     "icon": "offset",
+     "x": 12,
+     "y": 26
+    },
+    {
+     "id": "mirror",
+     "label": "أداة الانعكاس MIRROR",
+     "icon": "mirror",
+     "x": 30,
+     "y": 26
+    },
+    {
+     "id": "fillet",
+     "label": "أداة الاستدارة FILLET",
+     "icon": "fillet",
+     "x": 48,
+     "y": 26
+    },
+    {
+     "id": "array",
+     "label": "أداة المصفوفة ARRAY",
+     "icon": "array",
+     "x": 66,
+     "y": 26
+    },
+    {
+     "id": "rotate",
+     "label": "أداة التدوير ROTATE",
+     "icon": "rotate",
+     "x": 84,
+     "y": 26
+    },
+    {
+     "id": "dim",
+     "label": "أداة البعد الخطي DIMLINEAR",
+     "icon": "dim",
+     "x": 48,
+     "y": 68
+    }
+   ],
+   "explain": "أيقونة ARRAY على شكل نقاط مرتبة في صفوف وأعمدة، وتكرّر العنصر في نمط Rectangular أو Polar أو Path."
+  },
+  {
+   "type": "match",
+   "skill": "أوامر التعديل",
+   "q": "وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "OFFSET",
+     "right": "نسخة موازية بمسافة محددة"
+    },
+    {
+     "id": "p2",
+     "left": "ARRAY",
+     "right": "تكرار العنصر في نمط منتظم"
+    },
+    {
+     "id": "p3",
+     "left": "ROTATE",
+     "right": "تدوير العنصر حول نقطة"
+    },
+    {
+     "id": "p4",
+     "left": "FILLET",
+     "right": "استدارة ركن بنصف قطر محدد"
+    }
+   ],
+   "explain": "أربعة أوامر تعديل أساسية تتحكم في نسخ العناصر وتحويلها."
+  },
+  {
+   "type": "match",
+   "skill": "أوامر التعديل",
+   "q": "وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "BREAK",
+     "right": "إزالة جزء من عنصر بين نقطتين"
+    },
+    {
+     "id": "p2",
+     "left": "DIVIDE",
+     "right": "تقسيم عنصر إلى أجزاء متساوية"
+    },
+    {
+     "id": "p3",
+     "left": "JOIN",
+     "right": "ربط عناصر متصلة في عنصر واحد"
+    },
+    {
+     "id": "p4",
+     "left": "EXPLODE",
+     "right": "تفكيك عنصر مركب إلى مكوناته"
+    }
+   ],
+   "explain": "BREAK وDIVIDE يقسّمان، وJOIN يضمّ، وEXPLODE يفكّك."
+  }
+ ],
+ "hard": [
+  {
+   "type": "mcq",
+   "skill": "إعدادات الرسم",
+   "q": "لإظهار سمك الخط على شاشة الرسم نختار الأمر … من شريط الحالة:",
+   "options": [
+    "LWT",
+    "F5",
+    "F3",
+    "LCP"
+   ],
+   "answer": 0,
+   "explain": "زر LWT (Lineweight) في شريط الحالة يُظهر سماكات الخطوط أو يخفيها على الشاشة."
+  },
+  {
+   "type": "mcq",
+   "skill": "أوامر الرسم",
+   "q": "من الأوامر الفرعية لرسم الدائرة في برنامج AUTOCAD:",
+   "options": [
+    "كل ما سبق",
+    "3point",
+    "Tan Tan Radius",
+    "Tan Tan Tan"
+   ],
+   "answer": 0,
+   "explain": "كلها طرق صحيحة: ثلاث نقاط على المحيط، أو مماسان ونصف قطر، أو ثلاث مماسات."
+  },
+  {
+   "type": "mcq",
+   "skill": "الطبقات",
+   "q": "لإظهار كل الطبقات على شاشة الرسم بعد عزل طبقة واحدة بخيار Isolate فإننا نفعّل الخيار:",
+   "options": [
+    "Unisolate",
+    "Freeze",
+    "Off",
+    "Lock"
+   ],
+   "answer": 0,
+   "explain": "Unisolate يعيد إظهار الطبقات التي أخفاها Isolate."
+  },
+  {
+   "type": "mcq",
+   "skill": "أوامر التعديل",
+   "q": "لتقسيم قطعة مستقيمة أو دائرية إلى عدد من الأجزاء المتساوية فإننا نستخدم الأمر:",
+   "options": [
+    "Divide",
+    "MEASURE",
+    "Spline",
+    "Length"
+   ],
+   "answer": 0,
+   "explain": "DIVIDE يقسّم العنصر إلى عدد محدد من الأجزاء المتساوية ويضع نقاطًا عند مواضع التقسيم."
+  },
+  {
+   "type": "mcq",
+   "skill": "الأبعاد",
+   "q": "يُستخدم الأمر الفرعي (Linear) لإضافة الأبعاد على الخطوط الأفقية والرأسية، وعند استخدامه مع الخطوط المائلة فإنه يقوم بإضافة:",
+   "options": [
+    "إسقاط أبعاد هذا الخط على المستويين الأفقي والرأسي",
+    "البُعد الحقيقي المائل للخط نفسه",
+    "زاوية ميل الخط بالدرجات",
+    "طول الخط مضاعفًا"
+   ],
+   "answer": 0,
+   "explain": "البُعد الخطي Linear يقيس الإسقاط الأفقي أو الرأسي، بينما Aligned يقيس الطول الحقيقي المائل."
+  },
+  {
+   "type": "mcq",
+   "skill": "الاستعلام",
+   "q": "يمكن الحصول على مساحة مستطيل عن طريق الأمر:",
+   "options": [
+    "كل ما سبق",
+    "Area",
+    "List",
+    "Properties"
+   ],
+   "answer": 0,
+   "explain": "AREA يحسبها بالنقاط، وLIST يعرضها ضمن مواصفات العنصر، ولوحة Properties تظهرها للعنصر المحدد."
+  },
+  {
+   "type": "tf",
+   "skill": "البلوكات",
+   "q": "عند تعديل كتلة (Block)، فإن التعديل ينعكس تلقائيًا على جميع نسخ هذه الكتلة في الرسم.",
+   "answer": true,
+   "explain": "صحيح، فكل النسخ المدرجة مراجع لتعريف واحد، وتتحدّث جميعها عند إعادة تعريفه."
+  },
+  {
+   "type": "tf",
+   "skill": "التهشير",
+   "q": "شرط تحديد مساحة التهشير عن طريق Pick Point أن تكون المساحة مغلقة تمامًا.",
+   "answer": true,
+   "explain": "صحيح، أي فجوة في حدود المساحة تمنع التهشير بطريقة النقر داخلها."
+  },
+  {
+   "type": "tf",
+   "skill": "أوامر التعديل",
+   "q": "يمكن اقتطاع جزء من قطعة مستقيمة لا تتقاطع مع أي عنصر آخر عن طريق الأمر Trim.",
+   "answer": false,
+   "explain": "خطأ: TRIM يقص عند حدود قطع متقاطعة مع العنصر، فلا يعمل على قطعة لا تتقاطع مع شيء."
+  },
+  {
+   "type": "tf",
+   "skill": "الواجهة والأدوات",
+   "q": "يمكن إظهار خصائص عنصر ما Properties من خلال الاختصار (CTRL+2).",
+   "answer": false,
+   "explain": "خطأ: لوحة Properties تُفتح بـ Ctrl+1، أما Ctrl+2 فيفتح Design Center."
+  },
+  {
+   "type": "tf",
+   "skill": "الطباعة",
+   "q": "يمكن اختيار مقاس ورق للطباعة في برنامج أوتوكاد أكبر من المتاح تبعًا لنوع الطابعة.",
+   "answer": false,
+   "explain": "خطأ: مقاسات الورق المتاحة في نافذة Plot محدودة بما تدعمه الطابعة المختارة."
+  },
+  {
+   "type": "tf",
+   "skill": "الطبقات",
+   "q": "يمكننا حذف طبقة Layer بعد إنشاء رسومات عليها مباشرة من مدير الطبقات.",
+   "answer": false,
+   "explain": "خطأ: لا يمكن حذف طبقة تحتوي على عناصر، ولا الطبقة الحالية أو طبقة 0."
+  },
+  {
+   "type": "shortcut",
+   "skill": "الاختصارات",
+   "q": "لمعرفة مساحة محصورة بين مجموعة من النقاط فإننا نستخدم الأمر AREA واختصاره:",
+   "prompt": "Command: AREA  →  shortcut =",
+   "options": [
+    "AA",
+    "AR",
+    "A",
+    "F2"
+   ],
+   "answer": 0,
+   "explain": "اختصار AREA هو AA، أما AR فهو اختصار ARRAY."
+  },
+  {
+   "type": "shortcut",
+   "skill": "الاختصارات",
+   "q": "يمكن تفعيل أمر Construction Line عن طريق إدخال الحرفين … في شريط الأوامر:",
+   "prompt": "Command: XLINE  →  shortcut =",
+   "options": [
+    "XL",
+    "CO",
+    "XC",
+    "CON"
+   ],
+   "answer": 0,
+   "explain": "اختصار XLINE (Construction Line) هو XL."
+  },
+  {
+   "type": "label",
+   "skill": "الواجهة والأدوات",
+   "scene": "interface",
+   "q": "اسحب اسم كل أداة متقدمة وأفلته على أيقونتها الصحيحة:",
+   "items": [
+    {
+     "id": "block",
+     "label": "INSERT BLOCK — إدراج بلوك"
+    },
+    {
+     "id": "layers",
+     "label": "LAYER PROPERTIES — خصائص الطبقات"
+    },
+    {
+     "id": "dim",
+     "label": "DIMLINEAR — بُعد خطي"
+    },
+    {
+     "id": "hatch",
+     "label": "HATCH — تهشير"
+    }
+   ],
+   "slots": [
+    {
+     "id": "s1",
+     "accept": "block",
+     "x": 14,
+     "y": 20,
+     "icon": "block"
+    },
+    {
+     "id": "s2",
+     "accept": "layers",
+     "x": 38,
+     "y": 20,
+     "icon": "layers"
+    },
+    {
+     "id": "s3",
+     "accept": "dim",
+     "x": 62,
+     "y": 20,
+     "icon": "dim"
+    },
+    {
+     "id": "s4",
+     "accept": "hatch",
+     "x": 86,
+     "y": 20,
+     "icon": "hatch"
+    }
+   ],
+   "explain": "المكعب للبلوكات، والطبقات المتراكبة لخصائص الطبقات، وسهم البُعد للأبعاد الخطية، والمربع المخطط للتهشير."
+  },
+  {
+   "type": "label",
+   "skill": "الواجهة والأدوات",
+   "scene": "interface",
+   "q": "اسحب اسم كل أداة متقدمة وأفلته على أيقونتها الصحيحة:",
+   "items": [
+    {
+     "id": "rotate",
+     "label": "ROTATE — تدوير"
+    },
+    {
+     "id": "array",
+     "label": "ARRAY — مصفوفة"
+    },
+    {
+     "id": "dim",
+     "label": "DIMLINEAR — بُعد خطي"
+    },
+    {
+     "id": "plot",
+     "label": "PLOT — طباعة"
+    }
+   ],
+   "slots": [
+    {
+     "id": "s1",
+     "accept": "rotate",
+     "x": 14,
+     "y": 20,
+     "icon": "rotate"
+    },
+    {
+     "id": "s2",
+     "accept": "array",
+     "x": 38,
+     "y": 20,
+     "icon": "array"
+    },
+    {
+     "id": "s3",
+     "accept": "dim",
+     "x": 62,
+     "y": 20,
+     "icon": "dim"
+    },
+    {
+     "id": "s4",
+     "accept": "plot",
+     "x": 86,
+     "y": 20,
+     "icon": "plot"
+    }
+   ],
+   "explain": "السهم الدائري للتدوير ROTATE، والنقاط المنتظمة للمصفوفة ARRAY، وسهم البُعد للأبعاد، والطابعة لـ PLOT."
+  },
+  {
+   "type": "bins",
+   "skill": "إدارة الرسم والإخراج",
+   "q": "صنّف كل أمر بسحبه إلى مجموعته الصحيحة:",
+   "bins": [
+    {
+     "id": "org",
+     "name": "🗂️ تنظيم الرسم"
+    },
+    {
+     "id": "out",
+     "name": "🖨️ إخراج وطباعة"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "label": "LAYER — الطبقات",
+     "bin": "org"
+    },
+    {
+     "id": "i2",
+     "label": "BLOCK — إنشاء بلوك",
+     "bin": "org"
+    },
+    {
+     "id": "i3",
+     "label": "PLOT — طباعة",
+     "bin": "out"
+    },
+    {
+     "id": "i4",
+     "label": "EXPORTPDF — تصدير PDF",
+     "bin": "out"
+    }
+   ],
+   "explain": "LAYER وBLOCK ينظّمان محتوى الرسم، بينما PLOT وEXPORTPDF يجهّزانه للإخراج على الورق أو كملف PDF."
+  },
+  {
+   "type": "bins",
+   "skill": "الأبعاد والطبقات",
+   "q": "صنّف كل خيار بسحبه إلى مجموعته الصحيحة:",
+   "bins": [
+    {
+     "id": "dim",
+     "name": "📐 خيارات أبعاد"
+    },
+    {
+     "id": "layers",
+     "name": "🗂️ خيارات طبقات"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "label": "ALIGNED — بُعد محاذٍ",
+     "bin": "dim"
+    },
+    {
+     "id": "i2",
+     "label": "LINEAR — بُعد خطي",
+     "bin": "dim"
+    },
+    {
+     "id": "i3",
+     "label": "ISOLATE — عزل طبقة",
+     "bin": "layers"
+    },
+    {
+     "id": "i4",
+     "label": "FREEZE — تجميد طبقة",
+     "bin": "layers"
+    }
+   ],
+   "explain": "Aligned وLinear من أنواع الأبعاد، بينما Isolate وFreeze من حالات الطبقات."
+  },
+  {
+   "type": "order",
+   "skill": "الطباعة",
+   "q": "رتّب خطوات طباعة لوحة من نافذة Plot (اسحب الخطوات أو استخدم الأسهم):",
+   "steps": [
+    "افتح نافذة الطباعة بالضغط على Ctrl+P",
+    "اختر الطابعة من قسم Printer/Plotter ومقاس الورق",
+    "حدّد منطقة الطباعة Plot area واتجاه الورقة",
+    "عاين اللوحة بـ Preview ثم اطبع"
+   ],
+   "explain": "المعاينة قبل الطباعة تكشف أخطاء منطقة الطباعة والاتجاه قبل إهدار الورق."
+  },
+  {
+   "type": "order",
+   "skill": "الأبعاد",
+   "q": "رتّب خطوات إنشاء نمط أبعاد جديد Create Dimension Style (اسحب الخطوات أو استخدم الأسهم):",
+   "steps": [
+    "افتح مدير أنماط الأبعاد Dimension Style Manager",
+    "اضغط New لإنشاء نمط جديد واكتب اسمه",
+    "اضبط الأسهم ونص البُعد وخطوط الامتداد",
+    "اضغط Set Current لتفعيل النمط على الأبعاد الجديدة"
+   ],
+   "explain": "إنشاء نمط خاص أو تعديل النمط الافتراضي Standard يتحكم في كيفية إظهار الأبعاد ومفرداتها النصية."
+  },
+  {
+   "type": "hotspot",
+   "skill": "الواجهة والأدوات",
+   "q": "انقر على أداة خصائص الطبقات Layer Properties:",
+   "target": "layers",
+   "zones": [
+    {
+     "id": "block",
+     "label": "أداة إدراج البلوك INSERT BLOCK",
+     "icon": "block",
+     "x": 12,
+     "y": 26
+    },
+    {
+     "id": "xref",
+     "label": "أداة المراجع الخارجية XREF",
+     "icon": "xref",
+     "x": 30,
+     "y": 26
+    },
+    {
+     "id": "layers",
+     "label": "أداة خصائص الطبقات LAYER PROPERTIES",
+     "icon": "layers",
+     "x": 48,
+     "y": 26
+    },
+    {
+     "id": "purge",
+     "label": "أداة التنظيف PURGE",
+     "icon": "purge",
+     "x": 66,
+     "y": 26
+    },
+    {
+     "id": "plot",
+     "label": "أداة الطباعة PLOT",
+     "icon": "plot",
+     "x": 84,
+     "y": 26
+    },
+    {
+     "id": "dim",
+     "label": "أداة البعد الخطي DIMLINEAR",
+     "icon": "dim",
+     "x": 48,
+     "y": 68
+    }
+   ],
+   "explain": "أيقونة الطبقات على شكل أوراق متراكبة، وتفتح مدير الطبقات للتحكم في الألوان وأنواع الخطوط والإظهار والإخفاء."
+  },
+  {
+   "type": "hotspot",
+   "skill": "الواجهة والأدوات",
+   "q": "انقر على أداة الطباعة PLOT في شريط الأدوات:",
+   "target": "plot",
+   "zones": [
+    {
+     "id": "xref",
+     "label": "أداة المراجع الخارجية XREF",
+     "icon": "xref",
+     "x": 12,
+     "y": 26
+    },
+    {
+     "id": "purge",
+     "label": "أداة التنظيف PURGE",
+     "icon": "purge",
+     "x": 30,
+     "y": 26
+    },
+    {
+     "id": "table",
+     "label": "أداة الجدول TABLE",
+     "icon": "table",
+     "x": 48,
+     "y": 26
+    },
+    {
+     "id": "layers",
+     "label": "أداة خصائص الطبقات LAYER PROPERTIES",
+     "icon": "layers",
+     "x": 66,
+     "y": 26
+    },
+    {
+     "id": "plot",
+     "label": "أداة الطباعة PLOT",
+     "icon": "plot",
+     "x": 84,
+     "y": 26
+    },
+    {
+     "id": "block",
+     "label": "أداة إدراج البلوك INSERT BLOCK",
+     "icon": "block",
+     "x": 48,
+     "y": 68
+    }
+   ],
+   "explain": "أيقونة PLOT على شكل طابعة، وتفتح نافذة إعدادات الطباعة لاختيار الطابعة والورق ومنطقة الطباعة."
+  },
+  {
+   "type": "match",
+   "skill": "الاستعلام والتعديل",
+   "q": "وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "EXPLODE",
+     "right": "تفكيك العناصر عن بعضها البعض"
+    },
+    {
+     "id": "p2",
+     "left": "ISOLATE",
+     "right": "إخفاء كل الطبقات عدا المحددة"
+    },
+    {
+     "id": "p3",
+     "left": "DIVIDE",
+     "right": "تقسيم عنصر إلى أجزاء متساوية"
+    },
+    {
+     "id": "p4",
+     "left": "AREA",
+     "right": "حساب مساحة محصورة بين نقاط"
+    }
+   ],
+   "explain": "EXPLODE يفكّك، وISOLATE يعزل طبقة، وDIVIDE يقسّم، وAREA يحسب المساحة."
+  },
+  {
+   "type": "match",
+   "skill": "الخصائص والأنماط",
+   "q": "وصّل كل أمر بوظيفته: انقر الأمر ثم انقر وظيفته.",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "MATCH PROPERTIES",
+     "right": "نقل خصائص عنصر إلى عنصر آخر"
+    },
+    {
+     "id": "p2",
+     "left": "LIST",
+     "right": "عرض مواصفات وخصائص عنصر ما"
+    },
+    {
+     "id": "p3",
+     "left": "POINT STYLE",
+     "right": "التحكم في شكل النقطة وحجمها"
+    },
+    {
+     "id": "p4",
+     "left": "DIMENSION STYLE",
+     "right": "التحكم في خصائص إظهار الأبعاد"
+    }
+   ],
+   "explain": "Match Properties ينقل الخصائص، وList يعرضها، وPoint Style وDimension Style يضبطان الأنماط."
+  }
+ ]
 };
 </script>
 <script>
